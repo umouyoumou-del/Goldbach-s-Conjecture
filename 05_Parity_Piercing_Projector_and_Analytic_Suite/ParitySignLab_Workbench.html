@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParitySignLab — 解析数论整数奇偶正负号与破奇偶算子交互式科研工作台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      border-radius: 0.875rem;
+    }
+    .tab-btn-active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+    }
+    .tab-btn-inactive {
+      background: rgba(30, 41, 59, 0.65);
+      color: #94a3b8;
+      border-color: rgba(71, 85, 105, 0.5);
+    }
+    .tab-btn-inactive:hover {
+      color: #f1f5f9;
+      background: rgba(51, 65, 85, 0.75);
+    }
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- 页内非阻塞提示条 (严禁使用 alert/prompt) -->
+  <div id="toastBanner" class="fixed top-4 right-4 z-50 hidden max-w-md rounded-xl border border-sky-400/40 bg-slate-900/95 px-4 py-3 text-sm text-sky-100 shadow-2xl transition-all">
+    <div class="flex items-center gap-2.5">
+      <span id="toastDot" class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastText" class="font-medium">就绪</span>
+    </div>
+  </div>
+
+  <!-- 顶部科研工作台标题栏 -->
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-40 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-3.5 sm:px-6">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md bg-sky-500/15 border border-sky-400/30 px-2 py-0.5 text-xs font-semibold text-sky-300 mono">ParitySignLab v1.1</span>
+            <span class="rounded-md bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-xs font-semibold text-emerald-300 mono">BigInt 精确有理数 Q 引擎</span>
+            <span class="rounded-md bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-xs font-semibold text-amber-300 mono">Path 2C 锁B顶带 α∈(141/1000, 13/84]</span>
+          </div>
+          <h1 class="mt-1 text-lg sm:text-xl font-bold tracking-tight text-white">
+            解析数论「整数奇偶正负号与破奇偶算子」交互式科研工作台
+          </h1>
+        </div>
+
+        <!-- 五大功能模块导航栏 -->
+        <nav class="flex flex-wrap gap-1.5" aria-label="模块导航">
+          <button id="navTab1" type="button" data-tab="tab1" class="nav-tab-btn tab-btn-active rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition">
+            1. Selberg 镜像与试金石
+          </button>
+          <button id="navTab2" type="button" data-tab="tab2" class="nav-tab-btn tab-btn-inactive rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition">
+            2. 二元相关与换位子谱
+          </button>
+          <button id="navTab3" type="button" data-tab="tab3" class="nav-tab-btn tab-btn-inactive rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition">
+            3. Dirichlet 三次奇异迹
+          </button>
+          <button id="navTab5" type="button" data-tab="tab5" class="nav-tab-btn tab-btn-inactive rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition">
+            4. 二阶段尖峰保号阻尼 (Path 2C)
+          </button>
+          <button id="navTab4" type="button" data-tab="tab4" class="nav-tab-btn tab-btn-inactive rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition">
+            5. Lean 4.36 证书生成
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 space-y-6">
+    <!-- ================================================================== -->
+    <!-- 模块页 1：Selberg 镜像反例合成与破奇偶算子试金石 -->
+    <!-- ================================================================== -->
+    <section id="tab1" class="tab-panel space-y-6">
+      <!-- 参数控制面板 -->
+      <div class="glass-card p-5">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-white">有理数域 Q 上的 Selberg 镜像反例实时合成器</h2>
+            <p class="mt-0.5 text-xs text-slate-400">
+              基于浏览器端 BigInt 精确有理分数 Gauss–Jordan 消元与 Bland 两阶段单纯形法，严格构造偶支集权重 w⁺(n)（λ=+1）与奇支集权重 w⁻(n)（λ=-1），令全部筛模 d∈D 上同余偏差精确为 0。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnSolveMirror" type="button" class="rounded-lg bg-sky-500 hover:bg-sky-400 px-4 py-2 text-xs font-semibold text-slate-950 shadow transition">
+              重新精确求解镜像对
+            </button>
+            <button id="btnExportJsonMirror" type="button" class="rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-xs font-medium text-slate-200 transition">
+              下载当前 JSON 报告
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <!-- X 截断上界 -->
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex items-center justify-between text-xs">
+              <label for="inputX" class="font-medium text-slate-300">截断上界 X</label>
+              <span id="labelXVal" class="mono font-bold text-sky-400">60</span>
+            </div>
+            <input id="inputX" type="range" min="16" max="150" step="2" value="60" class="mt-2 w-full" />
+            <div class="mt-1 flex justify-between text-[11px] text-slate-500 mono">
+              <span>16</span><span>60</span><span>100</span><span>150</span>
+            </div>
+          </div>
+
+          <!-- 筛模基底预设 -->
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <label for="selectModPreset" class="block text-xs font-medium text-slate-300">筛法模集合 D 基底</label>
+            <select id="selectModPreset" class="mt-2 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none">
+              <option value="div6">无平方因子模 d | 6 (4 个模)</option>
+              <option value="div30" selected>无平方因子模 d | 30 (8 个模)</option>
+              <option value="div210">无平方因子模 d | 210 (16 个模)</option>
+              <option value="ap6">算术级数 n ≡ a (mod 6) 全余数类匹配</option>
+              <option value="custom">自定义模列表 D</option>
+            </select>
+            <input id="inputCustomModuli" type="text" value="1,2,3,5,6,10,15,30" class="mt-2 w-full rounded-md border border-slate-700 bg-slate-950/90 px-2.5 py-1 text-xs mono text-sky-300 focus:border-sky-500 focus:outline-none" aria-label="自定义筛模列表" />
+          </div>
+
+          <!-- 多面体合成模式 -->
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <label for="selectSynthMode" class="block text-xs font-medium text-slate-300">有理多面体极点合成策略</label>
+            <select id="selectSynthMode" class="mt-2 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none">
+              <option value="balanced" selected>均衡多极点重心 (Balanced 丰富支集)</option>
+              <option value="sparse">最简稀疏低分母证人 (Sparse 适合 Lean)</option>
+              <option value="vertex">单极点枚举 (Vertex 按编号切换)</option>
+            </select>
+            <div class="mt-2 flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-400">镜像变体:</span>
+              <button type="button" data-variant="0" class="variant-btn rounded bg-sky-500/25 border border-sky-400/50 px-2 py-0.5 text-[11px] mono text-sky-200">#0</button>
+              <button type="button" data-variant="1" class="variant-btn rounded bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] mono text-slate-300">#1</button>
+              <button type="button" data-variant="2" class="variant-btn rounded bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] mono text-slate-300">#2</button>
+              <button type="button" data-variant="3" class="variant-btn rounded bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] mono text-slate-300">#3</button>
+              <button type="button" data-variant="4" class="variant-btn rounded bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] mono text-slate-300">#4</button>
+            </div>
+          </div>
+
+          <!-- 目标偶数 2N -->
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex items-center justify-between text-xs">
+              <label for="inputTarget2N" class="font-medium text-slate-300">试金石目标偶数 2N</label>
+              <span id="labelTarget2NVal" class="mono font-bold text-emerald-400">60</span>
+            </div>
+            <input id="inputTarget2N" type="range" min="8" max="150" step="2" value="60" class="mt-2 w-full" />
+            <div id="mirrorStatusBadge" class="mt-2 rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-1 text-[11px] text-emerald-300 mono truncate">
+              精确零同余偏差已核验 (Δ_D = 0)
+            </div>
+          </div>
+        </div>
+
+        <!-- 关键精确指标摘要条 -->
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800/90">
+            <div class="text-[11px] text-slate-400">归一化总质量 (∑w⁺, ∑w⁻)</div>
+            <div id="kpiMassPair" class="mt-1 text-sm font-bold text-emerald-400 mono">(1, 1)</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800/90">
+            <div class="text-[11px] text-slate-400">偶/奇支集基数 (|supp w⁺|, |supp w⁻|)</div>
+            <div id="kpiSupportPair" class="mt-1 text-sm font-bold text-sky-300 mono">6 / 6</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800/90">
+            <div class="text-[11px] text-slate-400">精确有理公分母 L = lcm(den)</div>
+            <div id="kpiCommonLcm" class="mt-1 text-sm font-bold text-amber-300 mono">L = 6</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800/90">
+            <div class="text-[11px] text-slate-400">全模最大同余偏差 max_{d∈D} |Δ_d|</div>
+            <div id="kpiMaxModErr" class="mt-1 text-sm font-bold text-emerald-400 mono">0 (精确有理零)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图表行：镜像权重分布 + 6 类算子分离度对比 -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-white">Selberg 镜像权重空间分布 (+w⁺ 偶支集 vs -w⁻ 奇支集)</h3>
+              <p class="text-xs text-slate-400">上方青绿柱严格满足 λ(n)=+1（Ω 为偶），下方玫红柱严格满足 λ(n)=-1（Ω 为奇）</p>
+            </div>
+          </div>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartMirrorWeights"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-white">6 类算子奇偶分离度试金石 Δ(T) = |T(w⁺) - T(w⁻)|</h3>
+              <p class="text-xs text-slate-400">F1 同余筛与 F2 模平方能量恒为 0（盲区）；F3~F6 非线性/非交换/高阶迹成功破除镜像</p>
+            </div>
+          </div>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartOperatorDelta"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 类泛函精确审计表 + 自定义候选算子测试台 -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="glass-card p-5 lg:col-span-7 overflow-x-auto">
+          <h3 class="text-sm font-semibold text-white">六类典型泛函试金石精确评测清单</h3>
+          <table class="mt-3 w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400">
+                <th class="py-2 pr-2">编号</th>
+                <th class="py-2 px-2">泛函名称</th>
+                <th class="py-2 px-2 text-right">T(w⁺)</th>
+                <th class="py-2 px-2 text-right">T(w⁻)</th>
+                <th class="py-2 px-2 text-right">分离度 Δ(T)</th>
+                <th class="py-2 pl-2">试金石判定</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyOperatorAudit" class="divide-y divide-slate-800/80 mono"></tbody>
+          </table>
+        </div>
+
+        <!-- 自定义候选算子测试面板 -->
+        <div class="glass-card p-5 lg:col-span-5 space-y-4">
+          <div>
+            <span class="rounded bg-violet-500/20 border border-violet-400/30 px-2 py-0.5 text-[11px] font-semibold text-violet-300">交互式算子实验室</span>
+            <h3 class="mt-1.5 text-sm font-semibold text-white">自定义候选破奇偶算子实测面板</h3>
+            <p class="text-xs text-slate-400">调节素数伸缩因子 p、目标偶数 2N 与核函数形式，一键检验能否分离当前镜像对 (w⁺, w⁻)。</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="selectCandPrime" class="block text-xs text-slate-300">素数伸缩因子 p</label>
+              <select id="selectCandPrime" class="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs mono text-slate-100">
+                <option value="2" selected>p = 2 (二进翻号)</option>
+                <option value="3">p = 3 (三进翻号)</option>
+                <option value="5">p = 5 (五进翻号)</option>
+                <option value="7">p = 7 (七进翻号)</option>
+                <option value="11">p = 11 (十一进翻号)</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputCand2N" class="block text-xs text-slate-300">候选核目标偶数 2N</label>
+              <input id="inputCand2N" type="number" min="4" max="300" step="2" value="60" class="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs mono text-sky-300" />
+            </div>
+          </div>
+
+          <div>
+            <label for="selectCandKernel" class="block text-xs text-slate-300">候选算子核函数结构 K(w; p, 2N)</label>
+            <select id="selectCandKernel" class="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100">
+              <option value="commutator" selected>乘加非交换换位子: ∑ (w(pk)-w(k))(w(2N-pk)-w(2N-k))</option>
+              <option value="cross_dilate">素数伸缩-加性交叉卷积: ∑ w(pk) · w(2N - k)</option>
+              <option value="shift_diff_sq">局部加性平移二阶差分能量: ∑ (w(n + p) - w(n))²</option>
+              <option value="twisted_fourier">素数相位扭转加性核: |∑ w(n) exp(2πi n / (p+2))|²</option>
+              <option value="pure_div_blind">纯乘性同余对照核 (盲区验证): ∑_{p | n} w(n)</option>
+            </select>
+          </div>
+
+          <button id="btnEvalCandidate" type="button" class="w-full rounded-lg bg-violet-500 hover:bg-violet-400 py-2 text-xs font-semibold text-slate-950 shadow transition">
+            一键实测候选算子奇偶分离度
+          </button>
+
+          <div id="candResultBox" class="rounded-lg border border-slate-700 bg-slate-950/90 p-3.5 space-y-2 text-xs mono">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">实测状态:</span>
+              <span id="candVerdictBadge" class="rounded px-2 py-0.5 font-semibold bg-emerald-500/20 text-emerald-300">PASS: 成功破除奇偶镜像</span>
+            </div>
+            <div class="flex justify-between"><span class="text-slate-400">K(w⁺):</span><span id="candValPlus" class="text-emerald-300">0</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">K(w⁻):</span><span id="candValMinus" class="text-rose-300">0</span></div>
+            <div class="flex justify-between border-t border-slate-800 pt-1.5"><span class="text-slate-300 font-semibold">分离度 Δ = |K(w⁺)-K(w⁻)|:</span><span id="candValDelta" class="text-sky-300 font-bold">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 显式有理镜像权重与模同余核验明细 -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">当前精确有理镜像反例支集明细 (w⁺ 与 w⁻ 非零项)</h3>
+          <div class="mt-3 max-h-64 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400">
+                  <th class="py-1.5">整数 n</th>
+                  <th class="py-1.5">标准素分解</th>
+                  <th class="py-1.5">Ω(n)</th>
+                  <th class="py-1.5">λ(n)</th>
+                  <th class="py-1.5 text-right">精确有理权重</th>
+                  <th class="py-1.5 text-right">十进制近似</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyWitnessSupport" class="divide-y divide-slate-800/70 mono"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">筛法模集合 D 同余零偏差精确核验表</h3>
+          <div class="mt-3 max-h-64 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400">
+                  <th class="py-1.5">筛模 / 同余类</th>
+                  <th class="py-1.5 text-right">∑_{d|n} w⁺(n)</th>
+                  <th class="py-1.5 text-right">∑_{d|n} w⁻(n)</th>
+                  <th class="py-1.5 text-right">精确有理偏差 Δ_d</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyModuliCheck" class="divide-y divide-slate-800/70 mono"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 模块页 2：Liouville 二元相关与乘加非交换换位子谱 -->
+    <!-- ================================================================== -->
+    <section id="tab2" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-5">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-white">Liouville 二元加性相关 C_λ(2n) 与乘加非交换换位子谱</h2>
+            <p class="mt-0.5 text-xs text-slate-400">
+              实时观测 C_λ(2n) = ∑_{k=1}^{2n-1} λ(k)λ(2n-k)、「奇+奇 / 偶+偶 / 奇+偶」三通道精确计数，以及素数伸缩 p ∈ {2,3,5,7,11} 下的乘加换位子谱。
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex items-center justify-between text-xs">
+              <label for="inputCorrMax2N" class="font-medium text-slate-300">扫描偶数上界 2N_max</label>
+              <span id="labelCorrMax2N" class="mono font-bold text-sky-400">100</span>
+            </div>
+            <input id="inputCorrMax2N" type="range" min="20" max="200" step="2" value="100" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <span class="block text-xs font-medium text-slate-300">素数伸缩子 p 选择</span>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <button type="button" data-p="2" class="corr-p-btn rounded-md bg-sky-500 text-slate-950 font-semibold px-2.5 py-1 text-xs mono">p=2</button>
+              <button type="button" data-p="3" class="corr-p-btn rounded-md bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 text-xs mono">p=3</button>
+              <button type="button" data-p="5" class="corr-p-btn rounded-md bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 text-xs mono">p=5</button>
+              <button type="button" data-p="7" class="corr-p-btn rounded-md bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 text-xs mono">p=7</button>
+              <button type="button" data-p="11" class="corr-p-btn rounded-md bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 text-xs mono">p=11</button>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex items-center justify-between text-xs">
+              <label for="inputFocus2N" class="font-medium text-slate-300">焦点偶数切片 2n₀</label>
+              <span id="labelFocus2N" class="mono font-bold text-amber-300">60</span>
+            </div>
+            <input id="inputFocus2N" type="range" min="4" max="200" step="2" value="60" class="mt-2 w-full" />
+            <div id="focus2NReadout" class="mt-1.5 text-[11px] text-slate-300 mono"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">二元 Liouville 加性相关谱 C_λ(2n) = ∑ λ(k)λ(2n-k)</h3>
+          <p class="text-xs text-slate-400">注意在素数阶乘倍数 (2n = 6, 12, 30, 60, 90, 120...) 处呈现显著同号共振峰</p>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartLiouvilleCorr"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">三通道精确计数分解：奇+奇 / 偶+偶 / 奇+偶</h3>
+          <p class="text-xs text-slate-400">2n - 1 = N(奇+奇) + N(偶+偶) + N(奇+偶)，且 C_λ(2n) = N(奇+奇) + N(偶+偶) - N(奇+偶)</p>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartThreeChannels"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-5">
+        <h3 class="text-sm font-semibold text-white">奇/偶投影算子 Π_even 与 Π_odd 的乘加非交换换位子谱 Δ_p(2n) = C_{p,2n}(Π_even) - C_{p,2n}(Π_odd)</h3>
+        <p class="text-xs text-slate-400">对比偶投影子空间与奇投影子空间在素数伸缩 p 与加性反射 2n - x 非交换作用下的对称破缺</p>
+        <div class="relative h-72 mt-3">
+          <canvas id="chartCommutatorSpectrum"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 模块页 3：Dirichlet 矩阵奇异值三次迹与平方消号对比台 -->
+    <!-- ================================================================== -->
+    <section id="tab3" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-white">Dirichlet 多项式矩阵奇异值三次迹与二阶平方消号对比台</h2>
+            <p class="mt-0.5 text-xs text-slate-400">
+              实时构造复矩阵 M_{r,k} = H^{-1/2} ∑_{h=0}^{H-1} s(kH+h)(kH+h)^{-i t_r}（对比有符号 s(n)=λ(n) 与无符号 s(n)=1），以实对称化 Jacobi 特征值算法精确求解 Hermitian 矩阵 M M* 全部特征值。
+            </p>
+          </div>
+          <button id="btnRecomputeGM" type="button" class="rounded-lg bg-sky-500 hover:bg-sky-400 px-4 py-2 text-xs font-semibold text-slate-950 shadow transition">
+            刷新特征值谱计算
+          </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="inputGMN" class="text-slate-300">Dirichlet 项数上界 N</label>
+              <span id="labelGMN" class="mono font-bold text-sky-400">72</span>
+            </div>
+            <input id="inputGMN" type="range" min="24" max="160" step="4" value="72" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="inputGMR" class="text-slate-300">频率采样行数 R</label>
+              <span id="labelGMR" class="mono font-bold text-sky-400">10</span>
+            </div>
+            <input id="inputGMR" type="range" min="4" max="16" step="1" value="10" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="inputGMDt" class="text-slate-300">频率网格步长 Δt</label>
+              <span id="labelGMDt" class="mono font-bold text-sky-400">1.10</span>
+            </div>
+            <input id="inputGMDt" type="range" min="0.40" max="3.00" step="0.10" value="1.10" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="selectGMH" class="text-slate-300">短区间包络宽度 H</label>
+              <span id="labelGMHHint" class="mono text-[11px] text-amber-300">H=4 破除列酉消号</span>
+            </div>
+            <select id="selectGMH" class="mt-2 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs mono text-slate-100">
+              <option value="1">H = 1 (单列无包络: D_λ D_λ* = I 完全消号对照)</option>
+              <option value="2">H = 2 (二元短包络)</option>
+              <option value="3">H = 3 (三元短包络)</option>
+              <option value="4" selected>H = 4 (Guth-Maynard 短区间干涉包络)</option>
+              <option value="6">H = 6 (六元短区间包络)</option>
+              <option value="8">H = 8 (八元短区间包络)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI 对比卡片 -->
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800">
+            <div class="text-[11px] text-slate-400">对角 Parseval 二阶基线 (有符号 vs 无符号)</div>
+            <div id="kpiGMDiag" class="mt-1 text-sm font-bold text-slate-200 mono">--</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800">
+            <div class="text-[11px] text-slate-400">二阶 Frobenius 迹 Tr(M M*) (λ vs 1)</div>
+            <div id="kpiGMTr1" class="mt-1 text-sm font-bold text-sky-300 mono">--</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Guth–Maynard 去秩一三次迹 (s = λ(n))</div>
+            <div id="kpiGMCubicSigned" class="mt-1 text-sm font-bold text-emerald-400 mono">--</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/75 p-3 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Guth–Maynard 去秩一三次迹 (s = 1 无符号)</div>
+            <div id="kpiGMCubicUnsigned" class="mt-1 text-sm font-bold text-rose-400 mono">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">Hermitian 矩阵 M M* 特征值谱排序对比 (μ₁ ≥ μ₂ ≥ … ≥ μ_R)</h3>
+          <p class="text-xs text-slate-400">无符号 s(n)=1 产生巨型秩一主特征值尖峰；有符号 s(n)=λ(n) 因奇偶振荡将谱能量打散平坦化</p>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartGMEigenvalues"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">二阶迹、均匀谱下界与三阶去秩一奇异迹对数对比</h3>
+          <p class="text-xs text-slate-400">对比 Tr(MM*)、(Tr(MM*))³/R² 均匀下界及 Tr((MM*)³) - (Tr(MM*))³/R²（采用 log₁₀(1+x) 尺度展示）</p>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartGMTraceCompare"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 模块页 5 (导航第 4 项)：锁 B 第二阶段 — 高频顶带保号 Möbius 阻尼尖峰实测 (Path 2C) -->
+    <!-- ================================================================== -->
+    <section id="tab5" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-xs font-semibold text-amber-300 mono">
+                锁 B 第二阶段实战攻击台 · Path 2C
+              </span>
+              <span class="text-xs text-sky-300 mono">
+                高频顶带 α ∈ (141/1000, 13/84] ≈ (0.14100, 0.15476] 单峰阻断区
+              </span>
+            </div>
+            <h2 class="mt-1 text-base font-semibold text-white">保号 Möbius 阻尼耦合实验：极端尖峰集 W_spike 反相关抑制与低频清空效应</h2>
+            <p class="mt-0.5 text-xs text-slate-400">
+              先做有符号相乘 M_Z(s)D_N(s) = 1 + ∑_{k>Z} a_{Z,N}(k) k^{-s} 精确清空低频窗 2 ≤ k ≤ Z（a_Z(k) ≡ 0），在 |D_N(1/2+it)| 前 5% 极端尖峰点集 W_spike 上打破「先拆平方后独立取上界」的消号壁垒。
+            </p>
+          </div>
+          <button id="btnRunPhase2" type="button" class="rounded-lg bg-amber-400 hover:bg-amber-300 px-4 py-2 text-xs font-semibold text-slate-950 shadow transition">
+            运行临界线尖峰阻尼实验
+          </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="inputP2N" class="text-slate-300">Dirichlet 部分和长度 N</label>
+              <span id="labelP2N" class="mono font-bold text-sky-400">120</span>
+            </div>
+            <input id="inputP2N" type="range" min="40" max="180" step="10" value="120" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="inputP2Z" class="text-slate-300">Möbius 阻尼截断长度 Z</label>
+              <span id="labelP2Z" class="mono font-bold text-amber-300">30</span>
+            </div>
+            <input id="inputP2Z" type="range" min="10" max="80" step="2" value="30" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <div class="flex justify-between text-xs">
+              <label for="inputP2T0" class="text-slate-300">临界线高频起点 T (扫描 [T, 2T])</label>
+              <span id="labelP2T0" class="mono font-bold text-emerald-400">180</span>
+            </div>
+            <input id="inputP2T0" type="range" min="80" max="360" step="20" value="180" class="mt-2 w-full" />
+          </div>
+
+          <div class="rounded-lg bg-slate-900/70 p-3.5 border border-slate-800">
+            <label for="selectP2Quantile" class="block text-xs text-slate-300">极端尖峰点集 W_spike 分位阈值</label>
+            <select id="selectP2Quantile" class="mt-2 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs mono text-slate-100">
+              <option value="0.03">前 3% 极端尖峰点集</option>
+              <option value="0.05" selected>前 5% 极端尖峰点集 (标准基准)</option>
+              <option value="0.10">前 10% 尖峰点集</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 第二阶段实测核心 KPI -->
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-lg bg-slate-950/80 p-3 border border-emerald-500/30">
+            <div class="text-[11px] text-slate-400">低频窗 2 ≤ k ≤ Z 清空核验</div>
+            <div id="kpiP2ZeroWindow" class="mt-1 text-sm font-bold text-emerald-400 mono">a_Z(k) ≡ 0 (对比无符号 ≥ 2)</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/80 p-3 border border-sky-500/30">
+            <div class="text-[11px] text-slate-400">反相关系数 Corr(|D_N|, |M_Z|)</div>
+            <div id="kpiP2Corr" class="mt-1 text-sm font-bold text-sky-300 mono">-0.6565</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/80 p-3 border border-amber-500/30">
+            <div class="text-[11px] text-slate-400">峰值压缩比 (保号耦合 vs 全局解耦上界)</div>
+            <div id="kpiP2PeakComp" class="mt-1 text-sm font-bold text-amber-300 mono">0.0179 (压缩 98.21%)</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/80 p-3 border border-rose-500/30">
+            <div class="text-[11px] text-slate-400">尖峰均值压缩比 (vs 裸 |D_N|⁴ / vs |μ|)</div>
+            <div id="kpiP2MeanComp" class="mt-1 text-sm font-bold text-rose-300 mono">0.1784 / 0.0136</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">临界线高频网格 [T, 2T] 上 |D_N(1/2+it)| 尖峰与保号阻尼 |M_Z(1/2+it)| 反相关抑制曲线</h3>
+          <p class="text-xs text-slate-400">琥珀圆点标出前 5% 极端尖峰 W_spike：每当 |D_N| 冲顶时，有符号 |M_Z| 同步深跌形成相位反相关阻尼</p>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartP2Trajectory"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <h3 class="text-sm font-semibold text-white">截断 Möbius 卷积核低频清空效应：有符号 a_Z(k) vs 消号控制组 a_Z⁺(k) = 2^{ω(k)}</h3>
+          <p class="text-xs text-slate-400">在 2 ≤ k ≤ Z 区间内有符号卷积系数精确归零，彻底消除主导尖峰的低频相干项</p>
+          <div class="relative h-72 mt-3">
+            <canvas id="chartP2LowFreq"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-5 overflow-x-auto">
+        <h3 class="text-sm font-semibold text-white">W_spike 极端尖峰采样点解耦消号上界 vs 保号耦合乘积 |M_Z D_N|² · |D_N|² 实测对比表</h3>
+        <table class="mt-3 w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-2 pr-2">尖峰频率 t</th>
+              <th class="py-2 px-2 text-right">|D_N(1/2+it)|</th>
+              <th class="py-2 px-2 text-right">保号 |M_Z|</th>
+              <th class="py-2 px-2 text-right">无符号 |M_Z⁺|</th>
+              <th class="py-2 px-2 text-right">裸四阶矩 |D_N|⁴</th>
+              <th class="py-2 px-2 text-right">解耦上界 (sup|M_Z|²)·|D_N|⁴</th>
+              <th class="py-2 pl-2 text-right text-emerald-300">保号耦合 |M_Z D_N|²·|D_N|²</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyP2Spikes" class="divide-y divide-slate-800/80 mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 模块页 4 (导航第 5 项)：Lean 4.36 形式化试金石代码生成器 -->
+    <!-- ================================================================== -->
+    <section id="tab4" class="tab-panel hidden space-y-6">
+      <div class="glass-card p-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-white">Lean 4.36 形式化试金石证书实时生成器</h2>
+            <p class="mt-0.5 text-xs text-slate-400">
+              与「模块 1」当前合成的精确有理镜像反例 (w⁺, w⁻) 实时同步，自动生成零外部依赖可直接由 `decide` 内核归约验证、并附带 Mathlib `norm_num` 有理数校验块的完整 Lean 4.36 代码。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="inputLeanNamespace" type="text" value="SelbergMirrorWitness" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs mono text-sky-300" aria-label="Lean 命名空间" />
+            <button id="btnCopyLean" type="button" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 px-4 py-2 text-xs font-semibold text-slate-950 shadow transition">
+              一键复制 Lean 4.36 源码
+            </button>
+            <button id="btnDownloadLean" type="button" class="rounded-lg border border-slate-600 bg-slate-800 hover:bg-slate-700 px-3.5 py-2 text-xs font-medium text-slate-200 transition">
+              下载 .lean 文件
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
+          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
+            <div class="font-semibold text-emerald-300">定理 1~3：奇偶支集分离与质量归一化</div>
+            <div class="mt-1 text-slate-400">`wPlus_strictly_even_parity`、`wMinus_strictly_odd_parity`、`normalized_equal_total_mass`</div>
+          </div>
+          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
+            <div class="font-semibold text-sky-300">定理 4：Selberg 筛模精确零偏差证书</div>
+            <div class="mt-1 text-slate-400">`selberg_sieve_zero_discrepancy` 对全部 d∈D 机械判定同余差为 0</div>
+          </div>
+          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
+            <div class="font-semibold text-amber-300">定理 5：乘加非交换换位子破奇偶证书</div>
+            <div class="mt-1 text-slate-400">`mult_add_commutator_breaks_selberg_mirror` 证明换位子严格分离镜像对</div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <pre id="preLeanCode" class="max-h-[34rem] overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-sky-100 mono"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ========================================================================
+    // 一、页内通知与剪贴板工具（零 alert/prompt）
+    // ========================================================================
+    let toastTimer = null;
+    function showToast(message, tone) {
+      const banner = document.getElementById('toastBanner');
+      const dot = document.getElementById('toastDot');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      dot.className = 'inline-block h-2.5 w-2.5 rounded-full ' + (
+        tone === 'error' ? 'bg-rose-400' : (tone === 'warn' ? 'bg-amber-400' : 'bg-emerald-400')
+      );
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function copyTextSafe(text, okMsg) {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg, 'ok');
+        } catch (err) {
+          showToast('复制受限，请手动全选代码块复制', 'warn');
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg, 'ok')).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function downloadBlob(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ========================================================================
+    // 二、BigInt 精确有理数类 Rat(num, den)
+    // ========================================================================
+    function bigGcd(a, b) {
+      let x = a < 0n ? -a : a;
+      let y = b < 0n ? -b : b;
+      while (y !== 0n) {
+        const t = x % y;
+        x = y;
+        y = t;
+      }
+      return x;
+    }
+
+    function bigLcm(a, b) {
+      if (a === 0n || b === 0n) return 0n;
+      return (a / bigGcd(a, b)) * b;
+    }
+
+    class Rat {
+      constructor(num, den = 1n) {
+        let n = BigInt(num);
+        let d = BigInt(den);
+        if (d === 0n) throw new Error('有理数分母不能为 0');
+        if (d < 0n) { n = -n; d = -d; }
+        if (n === 0n) {
+          this.n = 0n;
+          this.d = 1n;
+        } else {
+          const g = bigGcd(n, d);
+          this.n = n / g;
+          this.d = d / g;
+        }
+      }
+      static zero() { return RAT_ZERO; }
+      static one() { return RAT_ONE; }
+      isZero() { return this.n === 0n; }
+      isPos() { return this.n > 0n; }
+      isNeg() { return this.n < 0n; }
+      neg() { return new Rat(-this.n, this.d); }
+      abs() { return this.n < 0n ? new Rat(-this.n, this.d) : this; }
+      add(o) {
+        if (this.n === 0n) return o;
+        if (o.n === 0n) return this;
+        return new Rat(this.n * o.d + o.n * this.d, this.d * o.d);
+      }
+      sub(o) {
+        if (o.n === 0n) return this;
+        if (this.n === 0n) return o.neg();
+        return new Rat(this.n * o.d - o.n * this.d, this.d * o.d);
+      }
+      mul(o) {
+        if (this.n === 0n || o.n === 0n) return RAT_ZERO;
+        return new Rat(this.n * o.n, this.d * o.d);
+      }
+      div(o) {
+        return new Rat(this.n * o.d, this.d * o.n);
+      }
+      cmp(o) {
+        const lhs = this.n * o.d;
+        const rhs = o.n * this.d;
+        return lhs < rhs ? -1 : (lhs > rhs ? 1 : 0);
+      }
+      toFloat() {
+        return Number(this.n) / Number(this.d);
+      }
+      toString() {
+        return this.d === 1n ? this.n.toString() : `${this.n.toString()}/${this.d.toString()}`;
+      }
+    }
+    const RAT_ZERO = new Rat(0n, 1n);
+    const RAT_ONE = new Rat(1n, 1n);
+
+    // ========================================================================
+    // 三、精确算术符号引擎 (欧拉线性筛)
+    // ========================================================================
+    function buildArithmeticEngine(X) {
+      const spf = new Int32Array(X + 1);
+      const bigOmega = new Int32Array(X + 1);
+      const littleOmega = new Int32Array(X + 1);
+      const liouville = new Int32Array(X + 1);
+      const mobius = new Int32Array(X + 1);
+      const vonMangoldt = new Float64Array(X + 1);
+      const primes = [];
+
+      liouville[1] = 1;
+      mobius[1] = 1;
+
+      for (let i = 2; i <= X; i++) {
+        if (spf[i] === 0) {
+          spf[i] = i;
+          primes.push(i);
+          bigOmega[i] = 1;
+          littleOmega[i] = 1;
+          liouville[i] = -1;
+          mobius[i] = -1;
+        }
+        for (let idx = 0; idx < primes.length; idx++) {
+          const p = primes[idx];
+          const ip = i * p;
+          if (ip > X) break;
+          spf[ip] = p;
+          bigOmega[ip] = bigOmega[i] + 1;
+          liouville[ip] = -liouville[i];
+          if (i % p === 0) {
+            littleOmega[ip] = littleOmega[i];
+            mobius[ip] = 0;
+            break;
+          } else {
+            littleOmega[ip] = littleOmega[i] + 1;
+            mobius[ip] = -mobius[i];
+          }
+        }
+      }
+
+      for (const p of primes) {
+        let pk = p;
+        const lnp = Math.log(p);
+        while (pk <= X) {
+          vonMangoldt[pk] = lnp;
+          pk *= p;
+        }
+      }
+
+      function formatFactors(n) {
+        if (n <= 1) return '1';
+        let cur = n;
+        const parts = [];
+        while (cur > 1) {
+          const p = spf[cur];
+          let cnt = 0;
+          while (cur % p === 0) {
+            cur = Math.floor(cur / p);
+            cnt++;
+          }
+          parts.push(cnt > 1 ? `${p}^${cnt}` : `${p}`);
+        }
+        return parts.join('·');
+      }
+
+      return { X, primes, spf, bigOmega, littleOmega, liouville, mobius, vonMangoldt, formatFactors };
+    }
+
+    const GLOBAL_ENG = buildArithmeticEngine(16000);
+
+    function squarefreeDivisors(P) {
+      const res = [];
+      for (let d = 1; d <= P; d++) {
+        if (P % d === 0 && GLOBAL_ENG.mobius[d] !== 0) res.push(d);
+      }
+      return res;
+    }
+
+    // ========================================================================
+    // 四、精确有理数 Gauss-Jordan + Bland 两阶段单纯形镜像合成器
+    // ========================================================================
+    function rrefRational(A, b) {
+      const numRows = A.length;
+      const numCols = A[0].length;
+      const mat = A.map((row, r) => [...row, b[r]]);
+      let pivotRow = 0;
+
+      for (let col = 0; col < numCols && pivotRow < numRows; col++) {
+        let sel = -1;
+        for (let r = pivotRow; r < numRows; r++) {
+          if (!mat[r][col].isZero()) { sel = r; break; }
+        }
+        if (sel === -1) continue;
+        const tmp = mat[pivotRow]; mat[pivotRow] = mat[sel]; mat[sel] = tmp;
+        const piv = mat[pivotRow][col];
+        for (let c = col; c <= numCols; c++) mat[pivotRow][c] = mat[pivotRow][c].div(piv);
+        for (let r = 0; r < numRows; r++) {
+          if (r !== pivotRow && !mat[r][col].isZero()) {
+            const factor = mat[r][col];
+            for (let c = col; c <= numCols; c++) {
+              mat[r][c] = mat[r][c].sub(factor.mul(mat[pivotRow][c]));
+            }
+          }
+        }
+        pivotRow++;
+      }
+
+      const cleanA = [];
+      const cleanB = [];
+      for (let r = 0; r < numRows; r++) {
+        let allZero = true;
+        for (let c = 0; c < numCols; c++) {
+          if (!mat[r][c].isZero()) { allZero = false; break; }
+        }
+        let rhs = mat[r][numCols];
+        if (allZero) {
+          if (!rhs.isZero()) throw new Error('同余约束在有理数域 Q 上不相容，请增大截断上界 X');
+          continue;
+        }
+        let row = mat[r].slice(0, numCols);
+        if (rhs.isNeg()) {
+          row = row.map(v => v.neg());
+          rhs = rhs.neg();
+        }
+        cleanA.push(row);
+        cleanB.push(rhs);
+      }
+      return { cleanA, cleanB };
+    }
+
+    function simplexPivot(tableau, rhs, basis, leaveRow, enterCol) {
+      const numRows = tableau.length;
+      const numCols = tableau[0].length;
+      const piv = tableau[leaveRow][enterCol];
+      for (let c = 0; c < numCols; c++) tableau[leaveRow][c] = tableau[leaveRow][c].div(piv);
+      rhs[leaveRow] = rhs[leaveRow].div(piv);
+
+      for (let r = 0; r < numRows; r++) {
+        if (r !== leaveRow && !tableau[r][enterCol].isZero()) {
+          const factor = tableau[r][enterCol];
+          for (let c = 0; c < numCols; c++) {
+            tableau[r][c] = tableau[r][c].sub(factor.mul(tableau[leaveRow][c]));
+          }
+          rhs[r] = rhs[r].sub(factor.mul(rhs[leaveRow]));
+        }
+      }
+      basis[leaveRow] = enterCol;
+    }
+
+    function runBlandSimplex(tableau, rhs, basis, costs, maxIters = 8000) {
+      const numRows = tableau.length;
+      const numCols = tableau[0].length;
+      for (let iter = 0; iter < maxIters; iter++) {
+        const inBasis = new Set(basis);
+        let enterCol = -1;
+        for (let j = 0; j < numCols; j++) {
+          if (inBasis.has(j)) continue;
+          let rc = costs[j];
+          for (let r = 0; r < numRows; r++) {
+            const cb = costs[basis[r]];
+            if (!cb.isZero() && !tableau[r][j].isZero()) {
+              rc = rc.sub(cb.mul(tableau[r][j]));
+            }
+          }
+          if (rc.isNeg()) { enterCol = j; break; }
+        }
+        if (enterCol === -1) return;
+
+        let leaveRow = -1;
+        let bestRatio = null;
+        let bestVar = -1;
+        for (let r = 0; r < numRows; r++) {
+          const a = tableau[r][enterCol];
+          if (a.isPos()) {
+            const ratio = rhs[r].div(a);
+            const vIdx = basis[r];
+            if (bestRatio === null) {
+              bestRatio = ratio; bestVar = vIdx; leaveRow = r;
+            } else {
+              const cmp = ratio.cmp(bestRatio);
+              if (cmp < 0 || (cmp === 0 && vIdx < bestVar)) {
+                bestRatio = ratio; bestVar = vIdx; leaveRow = r;
+              }
+            }
+          }
+        }
+        if (leaveRow === -1) throw new Error('单纯形目标无下界');
+        simplexPivot(tableau, rhs, basis, leaveRow, enterCol);
+      }
+      throw new Error('单纯形迭代超过步数上限');
+    }
+
+    function extractBFS(numVars, basis, rhs) {
+      const sol = Array(numVars).fill(RAT_ZERO);
+      for (let r = 0; r < basis.length; r++) {
+        if (basis[r] < numVars) sol[basis[r]] = rhs[r];
+      }
+      return sol;
+    }
+
+    function synthesizeSelbergMirrorJS(X, moduli, apModuli, mode, variant) {
+      const numVars = X - 1;
+      const cleanMod = Array.from(new Set([1, ...moduli.filter(d => d >= 1)])).sort((a, b) => a - b);
+      const A = [];
+      const b = [];
+
+      // 行 0: 偶支集总质量 = 1; 行 1: 奇支集总质量 = 1
+      const rowEven = [];
+      const rowOdd = [];
+      for (let j = 0; j < numVars; j++) {
+        const lam = GLOBAL_ENG.liouville[j + 2];
+        rowEven.push(lam === 1 ? RAT_ONE : RAT_ZERO);
+        rowOdd.push(lam === -1 ? RAT_ONE : RAT_ZERO);
+      }
+      A.push(rowEven); b.push(RAT_ONE);
+      A.push(rowOdd); b.push(RAT_ONE);
+
+      for (const d of cleanMod) {
+        if (d === 1 || d > X) continue;
+        const row = [];
+        for (let j = 0; j < numVars; j++) {
+          const n = j + 2;
+          row.push(n % d === 0 ? new Rat(GLOBAL_ENG.liouville[n]) : RAT_ZERO);
+        }
+        A.push(row); b.push(RAT_ZERO);
+      }
+
+      for (const q of apModuli) {
+        for (let a = 0; a < q; a++) {
+          const row = [];
+          for (let j = 0; j < numVars; j++) {
+            const n = j + 2;
+            row.push(n % q === a ? new Rat(GLOBAL_ENG.liouville[n]) : RAT_ZERO);
+          }
+          A.push(row); b.push(RAT_ZERO);
+        }
+      }
+
+      const { cleanA, cleanB } = rrefRational(A, b);
+      const numRows = cleanA.length;
+      const tableau = cleanA.map((row, r) => {
+        const art = Array(numRows).fill(RAT_ZERO);
+        art[r] = RAT_ONE;
+        return [...row, ...art];
+      });
+      const rhs = [...cleanB];
+      const basis = Array.from({ length: numRows }, (_, r) => numVars + r);
+      const p1Costs = [...Array(numVars).fill(RAT_ZERO), ...Array(numRows).fill(RAT_ONE)];
+
+      runBlandSimplex(tableau, rhs, basis, p1Costs);
+
+      let p1Opt = RAT_ZERO;
+      for (let r = 0; r < numRows; r++) {
+        if (basis[r] >= numVars) p1Opt = p1Opt.add(rhs[r]);
+      }
+      if (!p1Opt.isZero()) {
+        throw new Error(`在 X=${X} 下无满足全部同余零偏差的非负有理解，请将 X 调大`);
+      }
+
+      const activeRows = [];
+      for (let r = 0; r < numRows; r++) {
+        if (basis[r] >= numVars) {
+          let pivCol = -1;
+          for (let c = 0; c < numVars; c++) {
+            if (!tableau[r][c].isZero()) { pivCol = c; break; }
+          }
+          if (pivCol !== -1) {
+            simplexPivot(tableau, rhs, basis, r, pivCol);
+            activeRows.push(r);
+          }
+        } else {
+          activeRows.push(r);
+        }
+      }
+
+      const p2Tab = activeRows.map(r => tableau[r].slice(0, numVars));
+      const p2Rhs = activeRows.map(r => rhs[r]);
+      const p2Bas = activeRows.map(r => basis[r]);
+
+      const objectives = [
+        Array.from({ length: numVars }, (_, j) => new Rat(j + 2)),
+        Array.from({ length: numVars }, (_, j) => new Rat(-(j + 2))),
+        Array.from({ length: numVars }, (_, j) => {
+          const n = j + 2;
+          return new Rat((n % 2 === 1 && GLOBAL_ENG.bigOmega[n] <= 2) ? -3 : 1);
+        }),
+        Array.from({ length: numVars }, (_, j) => {
+          const n = j + 2;
+          return new Rat((n % 3 === 0 && GLOBAL_ENG.bigOmega[n] <= 2) ? -3 : 1);
+        }),
+        Array.from({ length: numVars }, (_, j) => new Rat(-GLOBAL_ENG.bigOmega[j + 2])),
+        Array.from({ length: numVars }, (_, j) => new Rat(((j * 7 + 3) % 11) - 5))
+      ];
+
+      const vertices = [extractBFS(numVars, p2Bas, p2Rhs)];
+      const seen = new Set([vertices[0].map(v => v.toString()).join(',')]);
+
+      for (const obj of objectives) {
+        const tc = p2Tab.map(r => [...r]);
+        const rc = [...p2Rhs];
+        const bc = [...p2Bas];
+        runBlandSimplex(tc, rc, bc, obj);
+        const sol = extractBFS(numVars, bc, rc);
+        const key = sol.map(v => v.toString()).join(',');
+        if (!seen.has(key)) {
+          seen.add(key);
+          vertices.push(sol);
+        }
+      }
+
+      let chosen;
+      if (mode === 'vertex') {
+        chosen = vertices[variant % vertices.length];
+      } else if (mode === 'sparse') {
+        const multi = vertices.filter(v => {
+          let ep = 0, op = 0;
+          for (let j = 0; j < numVars; j++) {
+            if (v[j].isPos()) {
+              if (GLOBAL_ENG.liouville[j + 2] === 1) ep++; else op++;
+            }
+          }
+          return ep >= 2 && op >= 2;
+        });
+        if (multi.length > 0) {
+          chosen = multi[variant % multi.length];
+        } else {
+          const kUse = Math.min(3, vertices.length);
+          const wRat = new Rat(1, kUse);
+          chosen = Array.from({ length: numVars }, (_, j) => {
+            let s = RAT_ZERO;
+            for (let k = 0; k < kUse; k++) s = s.add(vertices[(k + variant) % vertices.length][j].mul(wRat));
+            return s;
+          });
+        }
+      } else {
+        const kLen = vertices.length;
+        let weights;
+        if (variant === 0 || kLen === 1) {
+          weights = Array(kLen).fill(new Rat(1, kLen));
+        } else {
+          const raw = Array.from({ length: kLen }, (_, idx) =>
+            new Rat(1 + ((idx + variant) % kLen) + (idx === (variant % kLen) ? 2 : 0))
+          );
+          const sRaw = raw.reduce((acc, v) => acc.add(v), RAT_ZERO);
+          weights = raw.map(v => v.div(sRaw));
+        }
+        chosen = Array.from({ length: numVars }, (_, j) => {
+          let s = RAT_ZERO;
+          for (let idx = 0; idx < kLen; idx++) s = s.add(weights[idx].mul(vertices[idx][j]));
+          return s;
+        });
+      }
+
+      const wPlus = Array(X + 1).fill(RAT_ZERO);
+      const wMinus = Array(X + 1).fill(RAT_ZERO);
+      let lcmDen = 1n;
+      let suppPlus = 0, suppMinus = 0;
+
+      for (let j = 0; j < numVars; j++) {
+        const val = chosen[j];
+        if (val.isPos()) {
+          const n = j + 2;
+          lcmDen = bigLcm(lcmDen, val.d);
+          if (GLOBAL_ENG.liouville[n] === 1) { wPlus[n] = val; suppPlus++; }
+          else { wMinus[n] = val; suppMinus++; }
+        }
+      }
+
+      return { X, cleanMod, apModuli, wPlus, wMinus, lcmDen, suppPlus, suppMinus, vertexCount: vertices.length };
+    }
+
+    // ========================================================================
+    // 五、破奇偶算子评测引擎 (F1 ~ F6 + 自定义候选核)
+    // ========================================================================
+    function ratAt(arr, idx) {
+      return (idx >= 0 && idx < arr.length) ? arr[idx] : RAT_ZERO;
+    }
+
+    function evalAddConv(w, twoN) {
+      let s = RAT_ZERO;
+      for (let k = 1; k < twoN; k++) {
+        const wk = ratAt(w, k);
+        if (!wk.isZero()) s = s.add(wk.mul(ratAt(w, twoN - k)));
+      }
+      return s;
+    }
+
+    function evalCommutator(w, p, twoN) {
+      const upper = Math.floor((twoN - 1) / p);
+      let s = RAT_ZERO;
+      for (let k = 1; k <= upper; k++) {
+        const pk = p * k;
+        const t1 = ratAt(w, pk).sub(ratAt(w, k));
+        const t2 = ratAt(w, twoN - pk).sub(ratAt(w, twoN - k));
+        s = s.add(t1.mul(t2));
+      }
+      return s;
+    }
+
+    function evalGMCubicTraceMirror(w, useSqrt = true) {
+      const X = w.length - 1;
+      const tList = [0.0, 0.85, 1.7, 2.55, 3.4, 4.25, 5.1, 5.95];
+      const R = tList.length;
+      const active = [];
+      for (let n = 2; n <= X; n++) {
+        if (w[n].isPos()) {
+          const wf = w[n].toFloat();
+          active.push({ n, lnn: Math.log(n), amp2: useSqrt ? wf : wf * wf });
+        }
+      }
+      const GRe = Array.from({ length: R }, () => new Float64Array(R));
+      const GIm = Array.from({ length: R }, () => new Float64Array(R));
+
+      for (let r = 0; r < R; r++) {
+        for (let s = r; s < R; s++) {
+          const dt = tList[r] - tList[s];
+          let re = 0, im = 0;
+          for (const item of active) {
+            const ang = -dt * item.lnn;
+            re += item.amp2 * Math.cos(ang);
+            im += item.amp2 * Math.sin(ang);
+          }
+          GRe[r][s] = re; GIm[r][s] = im;
+          if (s !== r) { GRe[s][r] = re; GIm[s][r] = -im; }
+        }
+      }
+
+      const G2Re = Array.from({ length: R }, () => new Float64Array(R));
+      const G2Im = Array.from({ length: R }, () => new Float64Array(R));
+      for (let r = 0; r < R; r++) {
+        for (let s = 0; s < R; s++) {
+          let re = 0, im = 0;
+          for (let k = 0; k < R; k++) {
+            re += GRe[r][k] * GRe[k][s] - GIm[r][k] * GIm[k][s];
+            im += GRe[r][k] * GIm[k][s] + GIm[r][k] * GRe[k][s];
+          }
+          G2Re[r][s] = re; G2Im[r][s] = im;
+        }
+      }
+
+      let tr1 = 0, tr3 = 0;
+      for (let r = 0; r < R; r++) {
+        tr1 += GRe[r][r];
+        for (let s = 0; s < R; s++) {
+          tr3 += G2Re[r][s] * GRe[s][r] - G2Im[r][s] * GIm[s][r];
+        }
+      }
+      return { tr1, tr3, excess: tr3 - Math.pow(tr1, 3) / (R * R) };
+    }
+
+    function evalMRTSignEntropy(w) {
+      const X = w.length - 1;
+      const patProb = {};
+      const pairProb = { '-1,-1': 0, '-1,1': 0, '1,-1': 0, '1,1': 0 };
+      for (let n = 2; n <= X; n++) {
+        if (!w[n].isPos()) continue;
+        const wf = w[n].toFloat();
+        const s1 = GLOBAL_ENG.liouville[n + 1];
+        const s2 = GLOBAL_ENG.liouville[n + 2];
+        const s3 = GLOBAL_ENG.liouville[n + 3];
+        const key = `${s1},${s2},${s3}`;
+        patProb[key] = (patProb[key] || 0) + wf;
+        pairProb[`${s1},${s2}`] += wf;
+      }
+      let h = 0;
+      for (const p of Object.values(patProb)) {
+        if (p > 1e-15) h -= p * Math.log2(p);
+      }
+      const m1Neg = pairProb['-1,-1'] + pairProb['-1,1'];
+      const m1Pos = pairProb['1,-1'] + pairProb['1,1'];
+      const m2Neg = pairProb['-1,-1'] + pairProb['1,-1'];
+      const m2Pos = pairProb['-1,1'] + pairProb['1,1'];
+      const m1 = { '-1': m1Neg, '1': m1Pos };
+      const m2 = { '-1': m2Neg, '1': m2Pos };
+      let mi = 0;
+      for (const [k, p12] of Object.entries(pairProb)) {
+        const [a, b] = k.split(',');
+        const den = m1[a] * m2[b];
+        if (p12 > 1e-15 && den > 1e-15) mi += p12 * Math.log2(p12 / den);
+      }
+      return { h, mi, total: h + mi };
+    }
+
+    function auditMirrorOperatorsJS(mirror, twoN) {
+      const { X, cleanMod, wPlus, wMinus } = mirror;
+
+      // F1: 线性/Selberg 同余筛
+      let f1Plus = RAT_ZERO, f1Minus = RAT_ZERO;
+      for (const d of cleanMod) {
+        const cd = new Rat(2 * GLOBAL_ENG.mobius[d] + 1, d);
+        let sp = RAT_ZERO, sm = RAT_ZERO;
+        for (let n = d; n <= X; n += d) {
+          if (n >= 2) { sp = sp.add(wPlus[n]); sm = sm.add(wMinus[n]); }
+        }
+        f1Plus = f1Plus.add(cd.mul(sp));
+        f1Minus = f1Minus.add(cd.mul(sm));
+      }
+      const f1Delta = f1Plus.sub(f1Minus).abs();
+
+      // F2: L2 模平方能量
+      let f2Plus = RAT_ZERO, f2Minus = RAT_ZERO;
+      for (let n = 2; n <= X; n++) {
+        f2Plus = f2Plus.add(wPlus[n]);
+        f2Minus = f2Minus.add(wMinus[n]);
+      }
+      const f2Delta = f2Plus.sub(f2Minus).abs();
+
+      // F3: 定和加性反射卷积
+      const f3Plus = evalAddConv(wPlus, twoN);
+      const f3Minus = evalAddConv(wMinus, twoN);
+      const f3Delta = f3Plus.sub(f3Minus).abs();
+      let f3Peak = f3Delta;
+      let f3Peak2M = twoN;
+      for (let m2 = 4; m2 <= 2 * X; m2 += 2) {
+        const d = evalAddConv(wPlus, m2).sub(evalAddConv(wMinus, m2)).abs();
+        if (d.cmp(f3Peak) > 0) { f3Peak = d; f3Peak2M = m2; }
+      }
+
+      // F4: 乘加非交换换位子 (p=2 及素数谱 L1)
+      const f4Plus = evalCommutator(wPlus, 2, twoN);
+      const f4Minus = evalCommutator(wMinus, 2, twoN);
+      const f4Delta = f4Plus.sub(f4Minus).abs();
+      let f4SpecL1 = RAT_ZERO;
+      for (const p of [2, 3, 5, 7, 11]) {
+        if (p < twoN) {
+          f4SpecL1 = f4SpecL1.add(evalCommutator(wPlus, p, twoN).sub(evalCommutator(wMinus, p, twoN)).abs());
+        }
+      }
+
+      // F5: Guth-Maynard 去秩一奇异值三次迹
+      const gmPlus = evalGMCubicTraceMirror(wPlus, false);
+      const gmMinus = evalGMCubicTraceMirror(wMinus, false);
+      const gmDelta = Math.abs(gmPlus.excess - gmMinus.excess);
+      const gmNormPlus = evalGMCubicTraceMirror(wPlus, true);
+      const gmNormMinus = evalGMCubicTraceMirror(wMinus, true);
+      const gmNormDelta = Math.abs(gmNormPlus.excess - gmNormMinus.excess);
+
+      // F6: MRT 短区间局部符号熵+互信息
+      const mrtPlus = evalMRTSignEntropy(wPlus);
+      const mrtMinus = evalMRTSignEntropy(wMinus);
+      const mrtDelta = Math.abs(mrtPlus.total - mrtMinus.total);
+
+      return [
+        {
+          id: 'F1',
+          name: 'Selberg 同余筛线性泛函',
+          tPlus: f1Plus.toString(),
+          tMinus: f1Minus.toString(),
+          deltaDisplay: f1Delta.toString(),
+          deltaChart: f1Delta.toFloat(),
+          pass: false,
+          verdict: 'FAIL: Selberg 同余盲区'
+        },
+        {
+          id: 'F2',
+          name: 'Cauchy–Schwarz 模平方能量',
+          tPlus: f2Plus.toString(),
+          tMinus: f2Minus.toString(),
+          deltaDisplay: f2Delta.toString(),
+          deltaChart: f2Delta.toFloat(),
+          pass: false,
+          verdict: 'FAIL: 平方消号盲区'
+        },
+        {
+          id: 'F3',
+          name: `加性反射卷积 (w*w)(${twoN})`,
+          tPlus: f3Plus.toString(),
+          tMinus: f3Minus.toString(),
+          deltaDisplay: f3Delta.isPos() ? f3Delta.toString() : `0 (峰值@2m=${f3Peak2M}: ${f3Peak.toString()})`,
+          deltaChart: Math.max(f3Delta.toFloat(), f3Peak.toFloat()),
+          pass: f3Peak.isPos(),
+          verdict: f3Delta.isPos() ? 'PASS: 加性反射破奇偶' : `PASS (谱峰值@2m=${f3Peak2M})`
+        },
+        {
+          id: 'F4',
+          name: `乘加非交换换位子 C_{2,${twoN}}`,
+          tPlus: f4Plus.toString(),
+          tMinus: f4Minus.toString(),
+          deltaDisplay: `${f4Delta.toString()} (谱L1=${f4SpecL1.toString()})`,
+          deltaChart: Math.max(f4Delta.toFloat(), f4SpecL1.toFloat()),
+          pass: f4SpecL1.isPos(),
+          verdict: 'PASS: 乘加非交换破奇偶'
+        },
+        {
+          id: 'F5',
+          name: 'Guth–Maynard 三次奇异迹',
+          tPlus: gmPlus.excess.toFixed(4),
+          tMinus: gmMinus.excess.toFixed(4),
+          deltaDisplay: `${gmDelta.toFixed(4)} (归一Δ=${gmNormDelta.toFixed(2)})`,
+          deltaChart: gmDelta,
+          pass: gmDelta > 1e-10 || gmNormDelta > 1e-9,
+          verdict: 'PASS: 三阶奇异迹破消号'
+        },
+        {
+          id: 'F6',
+          name: 'MRT 短区间符号熵+互信息',
+          tPlus: mrtPlus.total.toFixed(4),
+          tMinus: mrtMinus.total.toFixed(4),
+          deltaDisplay: `${mrtDelta.toFixed(4)} bits`,
+          deltaChart: mrtDelta,
+          pass: mrtDelta > 1e-9,
+          verdict: 'PASS: 短区间关联破奇偶'
+        }
+      ];
+    }
+
+    // ========================================================================
+    // 六、Hermitian 矩阵特征值精确 Jacobi 求解器 (模块 3)
+    // ========================================================================
+    function realSymmetricJacobiEigenvalues(mat, dim) {
+      const A = mat.map(row => Float64Array.from(row));
+      const maxSweeps = 60;
+      for (let sweep = 0; sweep < maxSweeps; sweep++) {
+        let maxOff = 0;
+        for (let p = 0; p < dim; p++) {
+          for (let q = p + 1; q < dim; q++) {
+            const v = Math.abs(A[p][q]);
+            if (v > maxOff) maxOff = v;
+          }
+        }
+        if (maxOff < 1e-12) break;
+
+        for (let p = 0; p < dim; p++) {
+          for (let q = p + 1; q < dim; q++) {
+            const apq = A[p][q];
+            if (Math.abs(apq) < 1e-13) continue;
+            const app = A[p][p];
+            const aqq = A[q][q];
+            const tau = (aqq - app) / (2 * apq);
+            const t = tau >= 0 ? 1 / (tau + Math.sqrt(1 + tau * tau)) : -1 / (-tau + Math.sqrt(1 + tau * tau));
+            const c = 1 / Math.sqrt(1 + t * t);
+            const s = t * c;
+
+            A[p][p] = app - t * apq;
+            A[q][q] = aqq + t * apq;
+            A[p][q] = 0;
+            A[q][p] = 0;
+
+            for (let k = 0; k < dim; k++) {
+              if (k !== p && k !== q) {
+                const akp = A[k][p];
+                const akq = A[k][q];
+                A[k][p] = c * akp - s * akq;
+                A[p][k] = A[k][p];
+                A[k][q] = s * akp + c * akq;
+                A[q][k] = A[k][q];
+              }
+            }
+          }
+        }
+      }
+      const eigs = [];
+      for (let i = 0; i < dim; i++) eigs.push(Math.max(0, A[i][i]));
+      eigs.sort((a, b) => b - a);
+      return eigs;
+    }
+
+    function hermitianEigenvalues(GRe, GIm, R) {
+      // 将 R x R Hermitian 矩阵嵌入 2R x 2R 实对称矩阵 [[Re, -Im], [Im, Re]]，每个特征值重数为 2
+      const dim = 2 * R;
+      const S = Array.from({ length: dim }, () => new Float64Array(dim));
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < R; c++) {
+          S[r][c] = GRe[r][c];
+          S[r][c + R] = -GIm[r][c];
+          S[r + R][c] = GIm[r][c];
+          S[r + R][c + R] = GRe[r][c];
+        }
+      }
+      const allEigs = realSymmetricJacobiEigenvalues(S, dim);
+      const uniqueEigs = [];
+      for (let i = 0; i < dim; i += 2) {
+        uniqueEigs.push(0.5 * (allEigs[i] + allEigs[i + 1]));
+      }
+      return uniqueEigs;
+    }
+
+    function computeDirichletMatrixExperiment(N, R, dt, H, signedMode) {
+      const numBlocks = Math.max(1, Math.floor(N / H));
+      const invSqrtH = 1 / Math.sqrt(H);
+      const MRe = Array.from({ length: R }, () => new Float64Array(numBlocks));
+      const MIm = Array.from({ length: R }, () => new Float64Array(numBlocks));
+
+      for (let r = 0; r < R; r++) {
+        const tr = r * dt;
+        for (let b = 0; b < numBlocks; b++) {
+          let re = 0, im = 0;
+          for (let h = 0; h < H; h++) {
+            const n = 1 + b * H + h;
+            if (n > N) break;
+            const sVal = signedMode ? GLOBAL_ENG.liouville[n] : 1;
+            const ang = -tr * Math.log(n);
+            re += sVal * Math.cos(ang);
+            im += sVal * Math.sin(ang);
+          }
+          MRe[r][b] = re * invSqrtH;
+          MIm[r][b] = im * invSqrtH;
+        }
+      }
+
+      const GRe = Array.from({ length: R }, () => new Float64Array(R));
+      const GIm = Array.from({ length: R }, () => new Float64Array(R));
+      for (let r = 0; r < R; r++) {
+        for (let s = r; s < R; s++) {
+          let re = 0, im = 0;
+          for (let b = 0; b < numBlocks; b++) {
+            re += MRe[r][b] * MRe[s][b] + MIm[r][b] * MIm[s][b];
+            im += MIm[r][b] * MRe[s][b] - MRe[r][b] * MIm[s][b];
+          }
+          GRe[r][s] = re; GIm[r][s] = im;
+          if (s !== r) { GRe[s][r] = re; GIm[s][r] = -im; }
+        }
+      }
+
+      const eigs = hermitianEigenvalues(GRe, GIm, R);
+      const tr1 = eigs.reduce((a, v) => a + v, 0);
+      const tr3 = eigs.reduce((a, v) => a + v * v * v, 0);
+      const uniformFloor = Math.pow(tr1, 3) / (R * R);
+      const gmExcess = Math.max(0, tr3 - uniformFloor);
+      return { eigs, tr1, tr3, uniformFloor, gmExcess, diagBaseline: R * numBlocks };
+    }
+
+    // ========================================================================
+    // 七、Lean 4.36 形式化证书生成器 (模块 4)
+    // ========================================================================
+    function buildLean4Code(mirror, twoN, nsName) {
+      const { X, cleanMod, wPlus, wMinus, lcmDen } = mirror;
+      const safeNs = (nsName || 'SelbergMirrorWitness').replace(/[^A-Za-z0-9_]/g, '') || 'SelbergMirrorWitness';
+      const plusEntries = [];
+      const minusEntries = [];
+      for (let n = 2; n <= X; n++) {
+        if (wPlus[n].isPos()) {
+          const scaled = (wPlus[n].n * lcmDen) / wPlus[n].d;
+          plusEntries.push({ n, scaled: scaled.toString(), rat: wPlus[n].toString(), num: wPlus[n].n, den: wPlus[n].d });
+        }
+        if (wMinus[n].isPos()) {
+          const scaled = (wMinus[n].n * lcmDen) / wMinus[n].d;
+          minusEntries.push({ n, scaled: scaled.toString(), rat: wMinus[n].toString(), num: wMinus[n].n, den: wMinus[n].d });
+        }
+      }
+
+      const c2Plus = evalCommutator(wPlus, 2, twoN);
+      const c2Minus = evalCommutator(wMinus, 2, twoN);
+      const c2Diff = c2Plus.sub(c2Minus);
+      const l2 = lcmDen * lcmDen;
+      const c2ScaledDiff = (c2Diff.n * l2) / c2Diff.d;
+
+      const lines = [
+        '/-!',
+        '  SelbergMirrorWitness_Generated.lean',
+        '  ===================================',
+        '  由 ParitySignLab 交互式工作台实时导出的 Lean 4.36 形式化试金石证书。',
+        `  参数: X = ${X}, 筛法模集合 D = [${cleanMod.join(', ')}], 公分母 L = ${lcmDen.toString()}, 2N = ${twoN}`,
+        '-/',
+        '',
+        `namespace ${safeNs}`,
+        '',
+        '/-- 可计算素因子重数和 Ω(n) -/',
+        'def bigOmegaAux : Nat → Nat → Nat → Nat',
+        '  | 0, _, acc => acc',
+        '  | _, 0, acc => acc',
+        '  | fuel + 1, n, acc =>',
+        '    if n ≤ 1 then acc',
+        '    else',
+        '      let rec findDiv (d : Nat) (steps : Nat) : Nat :=',
+        '        match steps with',
+        '        | 0 => n',
+        '        | steps\' + 1 =>',
+        '          if d * d > n then n',
+        '          else if n % d == 0 then d',
+        '          else findDiv (d + 1) steps\'',
+        '      let p := findDiv 2 n',
+        '      bigOmegaAux fuel (n / p) (acc + 1)',
+        '',
+        'def bigOmega (n : Nat) : Nat := bigOmegaAux n n 0',
+        '',
+        'def liouville (n : Nat) : Int :=',
+        '  if (bigOmega n) % 2 == 0 then 1 else -1',
+        '',
+        `def X : Nat := ${X}`,
+        `def L : Nat := ${lcmDen.toString()}`,
+        `def target2N : Nat := ${twoN}`,
+        `def sieveModuli : List Nat := [${cleanMod.join(', ')}]`,
+        '',
+        'def wPlusNum : Nat → Nat'
+      ];
+      for (const item of plusEntries) {
+        lines.push(`  | ${item.n} => ${item.scaled}  -- w^+(${item.n}) = ${item.rat}`);
+      }
+      lines.push('  | _ => 0', '', 'def wMinusNum : Nat → Nat');
+      for (const item of minusEntries) {
+        lines.push(`  | ${item.n} => ${item.scaled}  -- w^-(${item.n}) = ${item.rat}`);
+      }
+      lines.push(
+        '  | _ => 0',
+        '',
+        'def domainN : List Nat := (List.range (X + 1)).filter (fun n => n ≥ 2)',
+        '',
+        'def congruenceDiscrepancyScaled (d : Nat) : Int :=',
+        '  (domainN.filter (fun n => n % d == 0)).foldl',
+        '    (fun acc n => acc + ((Int.ofNat (wPlusNum n)) - (Int.ofNat (wMinusNum n)))) 0',
+        '',
+        'def multAddCommutatorScaled (wNum : Nat → Nat) : Int :=',
+        '  let ks := (List.range target2N).filter (fun k => k ≥ 1 && 2 * k < target2N)',
+        '  ks.foldl (fun acc k =>',
+        '    let t1 := (Int.ofNat (wNum (2 * k))) - (Int.ofNat (wNum k))',
+        '    let t2 := (Int.ofNat (wNum (target2N - 2 * k))) - (Int.ofNat (wNum (target2N - k)))',
+        '    acc + t1 * t2) 0',
+        '',
+        'theorem denom_pos : L > 0 := by decide',
+        '',
+        'theorem wPlus_strictly_even_parity :',
+        '    domainN.all (fun n => !(wPlusNum n > 0) || (liouville n == 1)) = true := by',
+        '  decide',
+        '',
+        'theorem wMinus_strictly_odd_parity :',
+        '    domainN.all (fun n => !(wMinusNum n > 0) || (liouville n == -1)) = true := by',
+        '  decide',
+        '',
+        'theorem normalized_equal_total_mass :',
+        '    (domainN.foldl (fun acc n => acc + wPlusNum n) 0 = L) ∧',
+        '    (domainN.foldl (fun acc n => acc + wMinusNum n) 0 = L) := by',
+        '  decide',
+        '',
+        'theorem selberg_sieve_zero_discrepancy :',
+        '    sieveModuli.all (fun d => congruenceDiscrepancyScaled d == 0) = true := by',
+        '  decide'
+      );
+
+      if (c2ScaledDiff !== 0n) {
+        lines.push(
+          '',
+          `theorem mult_add_commutator_breaks_selberg_mirror :`,
+          `    multAddCommutatorScaled wPlusNum - multAddCommutatorScaled wMinusNum = ${c2ScaledDiff.toString()} ∧`,
+          `    multAddCommutatorScaled wPlusNum ≠ multAddCommutatorScaled wMinusNum := by`,
+          `  decide`
+        );
+      }
+
+      const plusRatExpr = plusEntries.map(e => `(${e.num.toString()} / ${e.den.toString()} : Rat)`).join(' + ');
+      const minusRatExpr = minusEntries.map(e => `(${e.num.toString()} / ${e.den.toString()} : Rat)`).join(' + ');
+      lines.push(
+        '',
+        '/-!',
+        '  Mathlib `norm_num` 有理数归一化验证片段：',
+        `  example : ${plusRatExpr} = 1 := by norm_num`,
+        `  example : ${minusRatExpr} = 1 := by norm_num`,
+        '-/',
+        '',
+        `end ${safeNs}`
+      );
+      return lines.join('\n');
+    }
+
+    // ========================================================================
+    // 八、锁 B 第二阶段：高频顶带保号 Möbius 阻尼耦合实验 (Path 2C, 模块 5)
+    // ========================================================================
+    function runPhase2MollifierExperimentJS(N, Z, T0, quantile) {
+      const zUse = Math.min(Z, N);
+      const maxK = Math.min(2 * zUse, 80);
+      const signedAZ = new Int32Array(maxK + 1);
+      const unsignedAZ = new Int32Array(maxK + 1);
+
+      for (let d = 1; d <= zUse; d++) {
+        const mu = GLOBAL_ENG.mobius[d];
+        const amu = Math.abs(mu);
+        for (let m = d; m <= maxK; m += d) {
+          signedAZ[m] += mu;
+          unsignedAZ[m] += amu;
+        }
+      }
+
+      let maxWindowAbs = 0;
+      let minUnsignedWindow = 999999;
+      for (let k = 2; k <= zUse && k <= maxK; k++) {
+        if (Math.abs(signedAZ[k]) > maxWindowAbs) maxWindowAbs = Math.abs(signedAZ[k]);
+        if (unsignedAZ[k] < minUnsignedWindow) minUnsignedWindow = unsignedAZ[k];
+      }
+
+      const Mpts = 480;
+      const T1 = 2 * T0;
+      const invSqrt = new Float64Array(N + 1);
+      const lnn = new Float64Array(N + 1);
+      for (let n = 1; n <= N; n++) {
+        invSqrt[n] = 1 / Math.sqrt(n);
+        lnn[n] = Math.log(n);
+      }
+
+      const tGrid = new Float64Array(Mpts);
+      const dnAbs = new Float64Array(Mpts);
+      const mzAbs = new Float64Array(Mpts);
+      const mzPosAbs = new Float64Array(Mpts);
+      const prodAbs = new Float64Array(Mpts);
+
+      for (let i = 0; i < Mpts; i++) {
+        const t = T0 + ((T1 - T0) * i) / (Mpts - 1);
+        tGrid[i] = t;
+        let dnRe = 1, dnIm = 0;
+        let mzRe = 1, mzIm = 0;
+        let mpRe = 1, mpIm = 0;
+        for (let n = 2; n <= N; n++) {
+          const ang = -t * lnn[n];
+          const c = invSqrt[n] * Math.cos(ang);
+          const s = invSqrt[n] * Math.sin(ang);
+          dnRe += c; dnIm += s;
+          if (n <= zUse) {
+            const mu = GLOBAL_ENG.mobius[n];
+            if (mu !== 0) {
+              mpRe += c; mpIm += s;
+              if (mu === 1) { mzRe += c; mzIm += s; }
+              else { mzRe -= c; mzIm -= s; }
+            }
+          }
+        }
+        const dA = Math.hypot(dnRe, dnIm);
+        const mA = Math.hypot(mzRe, mzIm);
+        const pA = Math.hypot(mpRe, mpIm);
+        dnAbs[i] = dA;
+        mzAbs[i] = mA;
+        mzPosAbs[i] = pA;
+        prodAbs[i] = dA * mA;
+      }
+
+      let meanD = 0, meanM = 0;
+      for (let i = 0; i < Mpts; i++) { meanD += dnAbs[i]; meanM += mzAbs[i]; }
+      meanD /= Mpts; meanM /= Mpts;
+      let cov = 0, vd = 0, vm = 0;
+      for (let i = 0; i < Mpts; i++) {
+        const dd = dnAbs[i] - meanD;
+        const dm = mzAbs[i] - meanM;
+        cov += dd * dm; vd += dd * dd; vm += dm * dm;
+      }
+      const corr = (vd > 0 && vm > 0) ? cov / Math.sqrt(vd * vm) : 0;
+
+      const kSpike = Math.max(3, Math.round(quantile * Mpts));
+      const order = Array.from({ length: Mpts }, (_, i) => i).sort((a, b) => dnAbs[b] - dnAbs[a]);
+      const spikeIdx = order.slice(0, kSpike);
+      const spikeSet = new Set(spikeIdx);
+
+      let globalSupMZ2 = 0;
+      for (let i = 0; i < Mpts; i++) {
+        const m2 = mzAbs[i] * mzAbs[i];
+        if (m2 > globalSupMZ2) globalSupMZ2 = m2;
+      }
+
+      let spikeSupDN4 = 0, spikeMeanDN4 = 0;
+      let coupledPeak = 0, coupledMean = 0, unsignedMean = 0;
+      for (const idx of spikeIdx) {
+        const dn2 = dnAbs[idx] * dnAbs[idx];
+        const dn4 = dn2 * dn2;
+        const cE = (prodAbs[idx] * prodAbs[idx]) * dn2;
+        const uE = (mzPosAbs[idx] * mzPosAbs[idx]) * dn4;
+        if (dn4 > spikeSupDN4) spikeSupDN4 = dn4;
+        if (cE > coupledPeak) coupledPeak = cE;
+        spikeMeanDN4 += dn4;
+        coupledMean += cE;
+        unsignedMean += uE;
+      }
+      spikeMeanDN4 /= kSpike;
+      coupledMean /= kSpike;
+      unsignedMean /= kSpike;
+
+      const decoupledGlobalPeak = globalSupMZ2 * spikeSupDN4;
+      const peakCompression = coupledPeak / decoupledGlobalPeak;
+      const meanCompBare = coupledMean / spikeMeanDN4;
+      const meanCompUnsigned = coupledMean / unsignedMean;
+
+      const topSpikes = spikeIdx.slice(0, 12).sort((a, b) => tGrid[a] - tGrid[b]).map(i => {
+        const dn2 = dnAbs[i] * dnAbs[i];
+        const dn4 = dn2 * dn2;
+        return {
+          t: tGrid[i],
+          dn: dnAbs[i],
+          mz: mzAbs[i],
+          mzPos: mzPosAbs[i],
+          dn4,
+          decoupled: globalSupMZ2 * dn4,
+          coupled: (prodAbs[i] * prodAbs[i]) * dn2
+        };
+      });
+
+      return {
+        N, Z: zUse, T0, T1, Mpts,
+        maxWindowAbs, minUnsignedWindow,
+        signedAZ, unsignedAZ, maxK,
+        tGrid, dnAbs, mzAbs, prodAbs, spikeSet,
+        corr, peakCompression, meanCompBare, meanCompUnsigned,
+        topSpikes
+      };
+    }
+
+    // ========================================================================
+    // 九、全局状态与 Chart.js 图表实例管理
+    // ========================================================================
+    const state = {
+      activeTab: 'tab1',
+      X: 60,
+      preset: 'div30',
+      mode: 'balanced',
+      variant: 0,
+      target2N: 60,
+      mirror: null,
+      audit: null,
+      corrMax2N: 100,
+      corrPrime: 2,
+      focus2N: 60,
+      charts: {}
+    };
+
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(51, 65, 85, 0.45)';
+
+    function upsertChart(key, canvasId, config) {
+      if (state.charts[key]) {
+        state.charts[key].destroy();
+      }
+      const ctx = document.getElementById(canvasId).getContext('2d');
+      config.options = config.options || {};
+      config.options.responsive = true;
+      config.options.maintainAspectRatio = false;
+      state.charts[key] = new Chart(ctx, config);
+    }
+
+    function getParsedModuli() {
+      const preset = document.getElementById('selectModPreset').value;
+      const inputEl = document.getElementById('inputCustomModuli');
+      let moduli = [];
+      let apModuli = [];
+      if (preset === 'div6') {
+        moduli = squarefreeDivisors(6);
+        inputEl.value = moduli.join(',');
+      } else if (preset === 'div30') {
+        moduli = squarefreeDivisors(30);
+        inputEl.value = moduli.join(',');
+      } else if (preset === 'div210') {
+        moduli = squarefreeDivisors(210);
+        inputEl.value = moduli.join(',');
+      } else if (preset === 'ap6') {
+        moduli = squarefreeDivisors(6);
+        apModuli = [6];
+        inputEl.value = '1,2,3,6 (含 mod 6 全余数类)';
+      } else {
+        moduli = inputEl.value.split(',')
+          .map(s => parseInt(s.trim(), 10))
+          .filter(v => Number.isFinite(v) && v >= 1);
+        if (moduli.length === 0) moduli = [1, 2, 3, 6];
+      }
+      return { moduli, apModuli };
+    }
+
+    // 渲染模块 1 与模块 4 (Lean 4)
+    function updateTab1AndLean() {
+      const X = parseInt(document.getElementById('inputX').value, 10);
+      document.getElementById('labelXVal').textContent = String(X);
+
+      const t2nSlider = document.getElementById('inputTarget2N');
+      t2nSlider.max = String(2 * X);
+      let twoN = parseInt(t2nSlider.value, 10);
+      if (twoN > 2 * X) { twoN = X % 2 === 0 ? X : X - 1; t2nSlider.value = String(twoN); }
+      document.getElementById('labelTarget2NVal').textContent = String(twoN);
+
+      const mode = document.getElementById('selectSynthMode').value;
+      const { moduli, apModuli } = getParsedModuli();
+
+      let mirror;
+      try {
+        mirror = synthesizeSelbergMirrorJS(X, moduli, apModuli, mode, state.variant);
+      } catch (err) {
+        document.getElementById('mirrorStatusBadge').textContent = err.message;
+        document.getElementById('mirrorStatusBadge').className = 'mt-2 rounded bg-rose-500/20 border border-rose-500/40 px-2 py-1 text-[11px] text-rose-300 mono truncate';
+        showToast(err.message, 'error');
+        return;
+      }
+
+      state.X = X;
+      state.target2N = twoN;
+      state.mirror = mirror;
+      const audit = auditMirrorOperatorsJS(mirror, twoN);
+      state.audit = audit;
+
+      document.getElementById('mirrorStatusBadge').textContent = `精确零同余偏差已核验 (|D|=${mirror.cleanMod.length}, 极点数=${mirror.vertexCount})`;
+      document.getElementById('mirrorStatusBadge').className = 'mt-2 rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-1 text-[11px] text-emerald-300 mono truncate';
+
+      document.getElementById('kpiMassPair').textContent = '(1, 1)';
+      document.getElementById('kpiSupportPair').textContent = `${mirror.suppPlus} (偶) / ${mirror.suppMinus} (奇)`;
+      document.getElementById('kpiCommonLcm').textContent = `L = ${mirror.lcmDen.toString()}`;
+      document.getElementById('kpiMaxModErr').textContent = '0 (精确有理零)';
+
+      // 图表 1A：镜像权重空间分布
+      const labelsN = [];
+      const dataPlus = [];
+      const dataMinus = [];
+      for (let n = 2; n <= X; n++) {
+        labelsN.push(String(n));
+        dataPlus.push(mirror.wPlus[n].toFloat());
+        dataMinus.push(-mirror.wMinus[n].toFloat());
+      }
+      upsertChart('mirrorWeights', 'chartMirrorWeights', {
+        type: 'bar',
+        data: {
+          labels: labelsN,
+          datasets: [
+            { label: '+w⁺(n) (λ=+1 偶素因子重数)', data: dataPlus, backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 3 },
+            { label: '-w⁻(n) (λ=-1 奇素因子重数)', data: dataMinus, backgroundColor: 'rgba(244, 63, 94, 0.85)', borderRadius: 3 }
+          ]
+        },
+        options: {
+          scales: {
+            x: { stacked: true, title: { display: true, text: '整数 n ∈ [2, X]' } },
+            y: { stacked: true, title: { display: true, text: '有理权重 (+w⁺ / -w⁻)' } }
+          }
+        }
+      });
+
+      // 图表 1B：6 类算子奇偶分离度
+      upsertChart('operatorDelta', 'chartOperatorDelta', {
+        type: 'bar',
+        data: {
+          labels: audit.map(o => o.id),
+          datasets: [{
+            label: '奇偶分离度 Δ(T) = |T(w⁺) - T(w⁻)|',
+            data: audit.map(o => o.deltaChart),
+            backgroundColor: audit.map(o => o.pass ? 'rgba(56, 189, 248, 0.85)' : 'rgba(100, 116, 139, 0.45)'),
+            borderColor: audit.map(o => o.pass ? '#38bdf8' : '#64748b'),
+            borderWidth: 1,
+            borderRadius: 5
+          }]
+        },
+        options: {
+          plugins: {
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => audit[ctx.dataIndex].verdict
+              }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: '分离度 Δ(T)' } }
+          }
+        }
+      });
+
+      // 填充 6 类泛函审计表
+      const tbodyAudit = document.getElementById('tbodyOperatorAudit');
+      tbodyAudit.innerHTML = audit.map(op => `
+        <tr>
+          <td class="py-2 pr-2 font-bold text-sky-300">${op.id}</td>
+          <td class="py-2 px-2 font-sans text-slate-200">${op.name}</td>
+          <td class="py-2 px-2 text-right text-emerald-300">${op.tPlus}</td>
+          <td class="py-2 px-2 text-right text-rose-300">${op.tMinus}</td>
+          <td class="py-2 px-2 text-right font-semibold text-white">${op.deltaDisplay}</td>
+          <td class="py-2 pl-2">
+            <span class="rounded px-2 py-0.5 text-[11px] font-sans font-semibold ${op.pass ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${op.verdict}</span>
+          </td>
+        </tr>
+      `).join('');
+
+      // 填充镜像支集表
+      const supportRows = [];
+      for (let n = 2; n <= X; n++) {
+        const isP = mirror.wPlus[n].isPos();
+        const isM = mirror.wMinus[n].isPos();
+        if (!isP && !isM) continue;
+        const val = isP ? mirror.wPlus[n] : mirror.wMinus[n];
+        supportRows.push(`
+          <tr>
+            <td class="py-1.5 font-semibold text-white">${n}</td>
+            <td class="py-1.5 text-slate-300">${GLOBAL_ENG.formatFactors(n)}</td>
+            <td class="py-1.5">${GLOBAL_ENG.bigOmega[n]}</td>
+            <td class="py-1.5 ${isP ? 'text-emerald-400' : 'text-rose-400'}">${isP ? '+1 (偶)' : '-1 (奇)'}</td>
+            <td class="py-1.5 text-right font-bold ${isP ? 'text-emerald-300' : 'text-rose-300'}">${isP ? 'w⁺=' : 'w⁻='}${val.toString()}</td>
+            <td class="py-1.5 text-right text-slate-400">${val.toFloat().toFixed(5)}</td>
+          </tr>
+        `);
+      }
+      document.getElementById('tbodyWitnessSupport').innerHTML = supportRows.join('');
+
+      // 填充筛模零偏差核验表
+      const modRows = [];
+      for (const d of mirror.cleanMod) {
+        let sp = RAT_ZERO, sm = RAT_ZERO;
+        for (let n = d; n <= X; n += d) {
+          if (n >= 2) { sp = sp.add(mirror.wPlus[n]); sm = sm.add(mirror.wMinus[n]); }
+        }
+        const diff = sp.sub(sm);
+        modRows.push(`
+          <tr>
+            <td class="py-1.5 text-sky-300">d = ${d} (d | n)</td>
+            <td class="py-1.5 text-right text-emerald-300">${sp.toString()}</td>
+            <td class="py-1.5 text-right text-rose-300">${sm.toString()}</td>
+            <td class="py-1.5 text-right font-bold text-emerald-400">${diff.toString()}</td>
+          </tr>
+        `);
+      }
+      for (const q of mirror.apModuli) {
+        for (let a = 0; a < q; a++) {
+          let sp = RAT_ZERO, sm = RAT_ZERO;
+          for (let n = 2; n <= X; n++) {
+            if (n % q === a) { sp = sp.add(mirror.wPlus[n]); sm = sm.add(mirror.wMinus[n]); }
+          }
+          modRows.push(`
+            <tr>
+              <td class="py-1.5 text-amber-300">n ≡ ${a} (mod ${q})</td>
+              <td class="py-1.5 text-right text-emerald-300">${sp.toString()}</td>
+              <td class="py-1.5 text-right text-rose-300">${sm.toString()}</td>
+              <td class="py-1.5 text-right font-bold text-emerald-400">${sp.sub(sm).toString()}</td>
+            </tr>
+          `);
+        }
+      }
+      document.getElementById('tbodyModuliCheck').innerHTML = modRows.join('');
+
+      // 同步评估自定义候选算子与 Lean 4 源码
+      evalCandidateOperatorUI();
+      refreshLeanCodeUI();
+    }
+
+    function evalCandidateOperatorUI() {
+      if (!state.mirror) return;
+      const p = parseInt(document.getElementById('selectCandPrime').value, 10);
+      const twoN = Math.max(4, parseInt(document.getElementById('inputCand2N').value, 10) || state.target2N);
+      const kernel = document.getElementById('selectCandKernel').value;
+      const { X, wPlus, wMinus } = state.mirror;
+
+      let strPlus = '', strMinus = '', strDelta = '';
+      let isPass = false;
+
+      if (kernel === 'commutator') {
+        const vp = evalCommutator(wPlus, p, twoN);
+        const vm = evalCommutator(wMinus, p, twoN);
+        const d = vp.sub(vm).abs();
+        strPlus = vp.toString(); strMinus = vm.toString(); strDelta = d.toString();
+        isPass = d.isPos();
+      } else if (kernel === 'cross_dilate') {
+        const calc = (w) => {
+          let s = RAT_ZERO;
+          for (let k = 1; p * k < twoN; k++) s = s.add(ratAt(w, p * k).mul(ratAt(w, twoN - k)));
+          return s;
+        };
+        const vp = calc(wPlus), vm = calc(wMinus), d = vp.sub(vm).abs();
+        strPlus = vp.toString(); strMinus = vm.toString(); strDelta = d.toString();
+        isPass = d.isPos();
+      } else if (kernel === 'shift_diff_sq') {
+        const calc = (w) => {
+          let s = RAT_ZERO;
+          for (let n = 1; n <= X + p; n++) {
+            const diff = ratAt(w, n + p).sub(ratAt(w, n));
+            s = s.add(diff.mul(diff));
+          }
+          return s;
+        };
+        const vp = calc(wPlus), vm = calc(wMinus), d = vp.sub(vm).abs();
+        strPlus = vp.toString(); strMinus = vm.toString(); strDelta = d.toString();
+        isPass = d.isPos();
+      } else if (kernel === 'twisted_fourier') {
+        const modQ = p + 2;
+        const calc = (w) => {
+          let re = 0, im = 0;
+          for (let n = 2; n <= X; n++) {
+            const wf = w[n].toFloat();
+            const ang = (2 * Math.PI * n) / modQ;
+            re += wf * Math.cos(ang);
+            im += wf * Math.sin(ang);
+          }
+          return re * re + im * im;
+        };
+        const vp = calc(wPlus), vm = calc(wMinus), d = Math.abs(vp - vm);
+        strPlus = vp.toFixed(6); strMinus = vm.toFixed(6); strDelta = d.toFixed(6);
+        isPass = d > 1e-10;
+      } else {
+        let vp = RAT_ZERO, vm = RAT_ZERO;
+        for (let n = p; n <= X; n += p) {
+          if (n >= 2) { vp = vp.add(wPlus[n]); vm = vm.add(wMinus[n]); }
+        }
+        const d = vp.sub(vm).abs();
+        strPlus = vp.toString(); strMinus = vm.toString(); strDelta = d.toString();
+        isPass = d.isPos();
+      }
+
+      document.getElementById('candValPlus').textContent = strPlus;
+      document.getElementById('candValMinus').textContent = strMinus;
+      document.getElementById('candValDelta').textContent = strDelta;
+      const badge = document.getElementById('candVerdictBadge');
+      if (isPass) {
+        badge.textContent = 'PASS: 成功分离镜像对';
+        badge.className = 'rounded px-2 py-0.5 font-semibold bg-emerald-500/20 text-emerald-300';
+      } else {
+        badge.textContent = 'FAIL: 落入同余/消号盲区 (Δ=0)';
+        badge.className = 'rounded px-2 py-0.5 font-semibold bg-rose-500/20 text-rose-300';
+      }
+    }
+
+    function refreshLeanCodeUI() {
+      if (!state.mirror) return;
+      const ns = document.getElementById('inputLeanNamespace').value;
+      const code = buildLean4Code(state.mirror, state.target2N, ns);
+      document.getElementById('preLeanCode').textContent = code;
+    }
+
+    // ========================================================================
+    // 十、模块 2 渲染：Liouville 二元相关与乘加非交换换位子谱
+    // ========================================================================
+    function updateTab2() {
+      const max2N = parseInt(document.getElementById('inputCorrMax2N').value, 10);
+      document.getElementById('labelCorrMax2N').textContent = String(max2N);
+      const focusInput = document.getElementById('inputFocus2N');
+      focusInput.max = String(max2N);
+      let focus2N = parseInt(focusInput.value, 10);
+      if (focus2N > max2N) { focus2N = max2N; focusInput.value = String(focus2N); }
+      document.getElementById('labelFocus2N').textContent = String(focus2N);
+
+      const p = state.corrPrime;
+      const labels = [];
+      const cLambda = [];
+      const chOddOdd = [];
+      const chEvenEven = [];
+      const chOddEven = [];
+      const commDiff = [];
+
+      for (let twoN = 4; twoN <= max2N; twoN += 2) {
+        labels.push(String(twoN));
+        let oo = 0, ee = 0, oe = 0, cl = 0;
+        for (let k = 1; k < twoN; k++) {
+          const lk = GLOBAL_ENG.liouville[k];
+          const lm = GLOBAL_ENG.liouville[twoN - k];
+          cl += lk * lm;
+          if (lk === -1 && lm === -1) oo++;
+          else if (lk === 1 && lm === 1) ee++;
+          else oe++;
+        }
+        cLambda.push(cl);
+        chOddOdd.push(oo);
+        chEvenEven.push(ee);
+        chOddEven.push(oe);
+
+        // 计算偶投影 Π_even 与奇投影 Π_odd 的乘加非交换换位子差
+        let ce = 0, co = 0;
+        const upper = Math.floor((twoN - 1) / p);
+        for (let k = 1; k <= upper; k++) {
+          const pk = p * k;
+          const pePk = (1 + GLOBAL_ENG.liouville[pk]) / 2;
+          const peK = (1 + GLOBAL_ENG.liouville[k]) / 2;
+          const peRpk = (1 + GLOBAL_ENG.liouville[twoN - pk]) / 2;
+          const peRk = (1 + GLOBAL_ENG.liouville[twoN - k]) / 2;
+          ce += (pePk - peK) * (peRpk - peRk);
+
+          const poPk = 1 - pePk;
+          const poK = 1 - peK;
+          const poRpk = 1 - peRpk;
+          const poRk = 1 - peRk;
+          co += (poPk - poK) * (poRpk - poRk);
+        }
+        commDiff.push(ce - co);
+
+        if (twoN === focus2N) {
+          document.getElementById('focus2NReadout').textContent =
+            `2n₀=${twoN}: C_λ=${cl} | 奇+奇=${oo}, 偶+偶=${ee}, 奇+偶=${oe} | ΔC_p=${ce - co}`;
+        }
+      }
+
+      upsertChart('liouvilleCorr', 'chartLiouvilleCorr', {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'C_λ(2n) = ∑ λ(k)λ(2n-k)',
+            data: cLambda,
+            backgroundColor: cLambda.map(v => v >= 0 ? 'rgba(56, 189, 248, 0.8)' : 'rgba(244, 63, 94, 0.75)')
+          }]
+        },
+        options: { scales: { x: { title: { display: true, text: '偶数 2n' } } } }
+      });
+
+      upsertChart('threeChannels', 'chartThreeChannels', {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '奇+奇 (λ=-1,-1)', data: chOddOdd, borderColor: '#f43f5e', tension: 0.2, pointRadius: 1.5 },
+            { label: '偶+偶 (λ=+1,+1)', data: chEvenEven, borderColor: '#10b981', tension: 0.2, pointRadius: 1.5 },
+            { label: '奇+偶 (异号对)', data: chOddEven, borderColor: '#eab308', tension: 0.2, pointRadius: 1.5 }
+          ]
+        }
+      });
+
+      upsertChart('commSpectrum', 'chartCommutatorSpectrum', {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: `素数伸缩 p=${p} 乘加换位子奇偶差 C_{p,2n}(Π_even) - C_{p,2n}(Π_odd)`,
+            data: commDiff,
+            backgroundColor: 'rgba(168, 85, 247, 0.82)'
+          }]
+        }
+      });
+    }
+
+    // ========================================================================
+    // 十一、模块 3 渲染：Dirichlet 矩阵奇异值三次迹与平方消号对比
+    // ========================================================================
+    function updateTab3() {
+      const N = parseInt(document.getElementById('inputGMN').value, 10);
+      const R = parseInt(document.getElementById('inputGMR').value, 10);
+      const dt = parseFloat(document.getElementById('inputGMDt').value);
+      const H = parseInt(document.getElementById('selectGMH').value, 10);
+
+      document.getElementById('labelGMN').textContent = String(N);
+      document.getElementById('labelGMR').textContent = String(R);
+      document.getElementById('labelGMDt').textContent = dt.toFixed(2);
+      document.getElementById('labelGMHHint').textContent = H === 1 ? 'H=1 列酉对角完全消号' : `H=${H} 短区间包络破消号`;
+
+      const signedRes = computeDirichletMatrixExperiment(N, R, dt, H, true);
+      const unsignedRes = computeDirichletMatrixExperiment(N, R, dt, H, false);
+
+      document.getElementById('kpiGMDiag').textContent = `${signedRes.diagBaseline} vs ${unsignedRes.diagBaseline} (恒等)`;
+      document.getElementById('kpiGMTr1').textContent = `${signedRes.tr1.toFixed(1)} vs ${unsignedRes.tr1.toFixed(1)}`;
+      document.getElementById('kpiGMCubicSigned').textContent = signedRes.gmExcess.toFixed(2);
+      document.getElementById('kpiGMCubicUnsigned').textContent = unsignedRes.gmExcess.toFixed(2);
+
+      const eigLabels = Array.from({ length: R }, (_, i) => `μ_${i + 1}`);
+      upsertChart('gmEigen', 'chartGMEigenvalues', {
+        type: 'line',
+        data: {
+          labels: eigLabels,
+          datasets: [
+            {
+              label: '有符号 s(n) = λ(n) 特征值谱 (奇偶干涉平坦化)',
+              data: signedRes.eigs,
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.2)',
+              fill: true,
+              tension: 0.2
+            },
+            {
+              label: '无符号 s(n) = 1 特征值谱 (相干秩一巨峰)',
+              data: unsignedRes.eigs,
+              borderColor: '#f43f5e',
+              backgroundColor: 'rgba(244, 63, 94, 0.15)',
+              fill: true,
+              tension: 0.2
+            }
+          ]
+        }
+      });
+
+      const log10p = (x) => Math.log10(1 + Math.max(0, x));
+      upsertChart('gmTraces', 'chartGMTraceCompare', {
+        type: 'bar',
+        data: {
+          labels: ['二阶迹 Tr(MM*)', '均匀谱下界 (Tr)³/R²', '三阶迹 Tr((MM*)³)', 'Guth–Maynard 去秩一三次迹'],
+          datasets: [
+            {
+              label: '有符号 s(n) = λ(n) [log₁₀(1+x)]',
+              data: [log10p(signedRes.tr1), log10p(signedRes.uniformFloor), log10p(signedRes.tr3), log10p(signedRes.gmExcess)],
+              backgroundColor: 'rgba(16, 185, 129, 0.85)'
+            },
+            {
+              label: '无符号 s(n) = 1 [log₁₀(1+x)]',
+              data: [log10p(unsignedRes.tr1), log10p(unsignedRes.uniformFloor), log10p(unsignedRes.tr3), log10p(unsignedRes.gmExcess)],
+              backgroundColor: 'rgba(244, 63, 94, 0.85)'
+            }
+          ]
+        }
+      });
+    }
+
+    // ========================================================================
+    // 十二、模块 5 渲染：锁 B 第二阶段高频顶带保号 Möbius 阻尼尖峰实验
+    // ========================================================================
+    function updateTab5() {
+      const N = parseInt(document.getElementById('inputP2N').value, 10);
+      const zSlider = document.getElementById('inputP2Z');
+      let Z = parseInt(zSlider.value, 10);
+      if (Z > N) { Z = N; zSlider.value = String(Z); }
+      const T0 = parseInt(document.getElementById('inputP2T0').value, 10);
+      const quantile = parseFloat(document.getElementById('selectP2Quantile').value);
+
+      document.getElementById('labelP2N').textContent = String(N);
+      document.getElementById('labelP2Z').textContent = String(Z);
+      document.getElementById('labelP2T0').textContent = String(T0);
+
+      const res = runPhase2MollifierExperimentJS(N, Z, T0, quantile);
+
+      document.getElementById('kpiP2ZeroWindow').textContent =
+        `max|a_Z(2..${res.Z})| = ${res.maxWindowAbs} (无符号 ≥ ${res.minUnsignedWindow})`;
+      document.getElementById('kpiP2Corr').textContent = res.corr.toFixed(4);
+      document.getElementById('kpiP2PeakComp').textContent =
+        `${res.peakCompression.toFixed(4)} (压缩 ${((1 - res.peakCompression) * 100).toFixed(2)}%)`;
+      document.getElementById('kpiP2MeanComp').textContent =
+        `${res.meanCompBare.toFixed(4)} / ${res.meanCompUnsigned.toFixed(4)}`;
+
+      // 图表 5A：临界线尖峰反相关轨迹 (抽样展示 160 点保持清晰)
+      const step = Math.max(1, Math.floor(res.Mpts / 160));
+      const tLabels = [];
+      const sDN = [];
+      const sMZ = [];
+      const sSpikePts = [];
+      for (let i = 0; i < res.Mpts; i += step) {
+        tLabels.push(res.tGrid[i].toFixed(1));
+        sDN.push(res.dnAbs[i]);
+        sMZ.push(res.mzAbs[i]);
+        sSpikePts.push(res.spikeSet.has(i) ? res.dnAbs[i] : null);
+      }
+
+      upsertChart('p2Trajectory', 'chartP2Trajectory', {
+        type: 'line',
+        data: {
+          labels: tLabels,
+          datasets: [
+            { label: '|D_N(1/2+it)| 部分和振幅', data: sDN, borderColor: '#38bdf8', borderWidth: 1.6, pointRadius: 0, tension: 0.2 },
+            { label: '保号阻尼因子 |M_Z(1/2+it)|', data: sMZ, borderColor: '#10b981', borderWidth: 1.6, pointRadius: 0, tension: 0.2 },
+            { label: 'W_spike 极端尖峰点', data: sSpikePts, borderColor: '#f59e0b', backgroundColor: '#f59e0b', pointRadius: 4, showLine: false }
+          ]
+        },
+        options: {
+          scales: {
+            x: { title: { display: true, text: '临界线频率 t ∈ [T, 2T]' } },
+            y: { beginAtZero: true }
+          }
+        }
+      });
+
+      // 图表 5B：截断 Möbius 卷积系数 a_Z(k) 低频清空对比
+      const kLabels = [];
+      const signedArr = [];
+      const unsignedArr = [];
+      const showMaxK = Math.min(res.maxK, Math.max(40, res.Z + 15));
+      for (let k = 1; k <= showMaxK; k++) {
+        kLabels.push(String(k));
+        signedArr.push(res.signedAZ[k]);
+        unsignedArr.push(res.unsignedAZ[k]);
+      }
+
+      upsertChart('p2LowFreq', 'chartP2LowFreq', {
+        type: 'bar',
+        data: {
+          labels: kLabels,
+          datasets: [
+            { label: '有符号卷积核 a_Z(k) = ∑_{d|k, d≤Z} μ(d) (2≤k≤Z 恒为 0)', data: signedArr, backgroundColor: '#10b981' },
+            { label: '无符号消号核 a_Z⁺(k) = ∑_{d|k, d≤Z} |μ(d)|', data: unsignedArr, backgroundColor: 'rgba(244, 63, 94, 0.55)' }
+          ]
+        },
+        options: {
+          scales: {
+            x: { title: { display: true, text: 'Dirichlet 频率指标 k' } }
+          }
+        }
+      });
+
+      document.getElementById('tbodyP2Spikes').innerHTML = res.topSpikes.map(row => `
+        <tr>
+          <td class="py-1.5 pr-2 text-amber-300">t = ${row.t.toFixed(2)}</td>
+          <td class="py-1.5 px-2 text-right text-sky-300">${row.dn.toFixed(3)}</td>
+          <td class="py-1.5 px-2 text-right text-emerald-300">${row.mz.toFixed(3)}</td>
+          <td class="py-1.5 px-2 text-right text-rose-300">${row.mzPos.toFixed(3)}</td>
+          <td class="py-1.5 px-2 text-right text-slate-300">${row.dn4.toFixed(1)}</td>
+          <td class="py-1.5 px-2 text-right text-slate-400">${row.decoupled.toFixed(1)}</td>
+          <td class="py-1.5 pl-2 text-right font-bold text-emerald-400">${row.coupled.toFixed(1)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ========================================================================
+    // 十三、事件绑定与初始化
+    // ========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(el => {
+        el.classList.toggle('hidden', el.id !== tabId);
+      });
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('tab-btn-active', active);
+        btn.classList.toggle('tab-btn-inactive', !active);
+      });
+      if (tabId === 'tab1') updateTab1AndLean();
+      else if (tabId === 'tab2') updateTab2();
+      else if (tabId === 'tab3') updateTab3();
+      else if (tabId === 'tab5') updateTab5();
+      else if (tabId === 'tab4') refreshLeanCodeUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 模块 1 控件绑定
+      document.getElementById('inputX').addEventListener('input', () => {
+        const xVal = parseInt(document.getElementById('inputX').value, 10);
+        document.getElementById('inputTarget2N').value = String(xVal % 2 === 0 ? xVal : xVal - 1);
+        document.getElementById('inputCand2N').value = String(xVal % 2 === 0 ? xVal : xVal - 1);
+        updateTab1AndLean();
+      });
+      document.getElementById('selectModPreset').addEventListener('change', updateTab1AndLean);
+      document.getElementById('inputCustomModuli').addEventListener('change', () => {
+        document.getElementById('selectModPreset').value = 'custom';
+        updateTab1AndLean();
+      });
+      document.getElementById('selectSynthMode').addEventListener('change', updateTab1AndLean);
+      document.getElementById('inputTarget2N').addEventListener('input', updateTab1AndLean);
+      document.getElementById('btnSolveMirror').addEventListener('click', () => {
+        updateTab1AndLean();
+        showToast('已完成精确有理数 Q 上的 Selberg 镜像对重求解', 'ok');
+      });
+
+      document.querySelectorAll('.variant-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.variant = parseInt(btn.dataset.variant, 10);
+          document.querySelectorAll('.variant-btn').forEach(b => {
+            const act = parseInt(b.dataset.variant, 10) === state.variant;
+            b.className = act
+              ? 'variant-btn rounded bg-sky-500/25 border border-sky-400/50 px-2 py-0.5 text-[11px] mono text-sky-200'
+              : 'variant-btn rounded bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] mono text-slate-300';
+          });
+          updateTab1AndLean();
+        });
+      });
+
+      document.getElementById('btnExportJsonMirror').addEventListener('click', () => {
+        if (!state.mirror) return;
+        const wPlusObj = {}, wMinusObj = {};
+        for (let n = 2; n <= state.mirror.X; n++) {
+          if (state.mirror.wPlus[n].isPos()) wPlusObj[n] = state.mirror.wPlus[n].toString();
+          if (state.mirror.wMinus[n].isPos()) wMinusObj[n] = state.mirror.wMinus[n].toString();
+        }
+        const payload = JSON.stringify({
+          X: state.mirror.X,
+          moduli: state.mirror.cleanMod,
+          commonDenominatorLcm: state.mirror.lcmDen.toString(),
+          wPlus: wPlusObj,
+          wMinus: wMinusObj,
+          operators: state.audit
+        }, null, 2);
+        downloadBlob(`ParitySignLab_Mirror_X${state.mirror.X}.json`, payload, 'application/json');
+        showToast('已导出当前镜像反例与试金石 JSON 报告', 'ok');
+      });
+
+      // 自定义候选算子绑定
+      document.getElementById('selectCandPrime').addEventListener('change', evalCandidateOperatorUI);
+      document.getElementById('inputCand2N').addEventListener('input', evalCandidateOperatorUI);
+      document.getElementById('selectCandKernel').addEventListener('change', evalCandidateOperatorUI);
+      document.getElementById('btnEvalCandidate').addEventListener('click', () => {
+        evalCandidateOperatorUI();
+        showToast('已更新自定义候选算子在镜像对上的分离度实测', 'ok');
+      });
+
+      // 模块 2 控件绑定
+      document.getElementById('inputCorrMax2N').addEventListener('input', updateTab2);
+      document.getElementById('inputFocus2N').addEventListener('input', updateTab2);
+      document.querySelectorAll('.corr-p-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.corrPrime = parseInt(btn.dataset.p, 10);
+          document.querySelectorAll('.corr-p-btn').forEach(b => {
+            const act = parseInt(b.dataset.p, 10) === state.corrPrime;
+            b.className = act
+              ? 'corr-p-btn rounded-md bg-sky-500 text-slate-950 font-semibold px-2.5 py-1 text-xs mono'
+              : 'corr-p-btn rounded-md bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 text-xs mono';
+          });
+          updateTab2();
+        });
+      });
+
+      // 模块 3 控件绑定
+      document.getElementById('inputGMN').addEventListener('input', updateTab3);
+      document.getElementById('inputGMR').addEventListener('input', updateTab3);
+      document.getElementById('inputGMDt').addEventListener('input', updateTab3);
+      document.getElementById('selectGMH').addEventListener('change', updateTab3);
+      document.getElementById('btnRecomputeGM').addEventListener('click', () => {
+        updateTab3();
+        showToast('已完成 Hermitian 矩阵 M M* 特征值谱与三次奇异迹重计算', 'ok');
+      });
+
+      // 模块 5 (Path 2C 锁 B 第二阶段) 绑定
+      document.getElementById('inputP2N').addEventListener('input', updateTab5);
+      document.getElementById('inputP2Z').addEventListener('input', updateTab5);
+      document.getElementById('inputP2T0').addEventListener('input', updateTab5);
+      document.getElementById('selectP2Quantile').addEventListener('change', updateTab5);
+      document.getElementById('btnRunPhase2').addEventListener('click', () => {
+        updateTab5();
+        showToast('已完成锁 B 第二阶段高频顶带尖峰阻尼耦合实测', 'ok');
+      });
+
+      // 模块 4 (Lean 4) 绑定
+      document.getElementById('inputLeanNamespace').addEventListener('input', refreshLeanCodeUI);
+      document.getElementById('btnCopyLean').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('preLeanCode').textContent, '已复制完整 Lean 4.36 形式化证书源码至剪贴板');
+      });
+      document.getElementById('btnDownloadLean').addEventListener('click', () => {
+        downloadBlob('SelbergMirrorWitness_Generated.lean', document.getElementById('preLeanCode').textContent, 'text/plain;charset=utf-8');
+        showToast('已下载 SelbergMirrorWitness_Generated.lean', 'ok');
+      });
+
+      // 初始渲染
+      updateTab1AndLean();
+    });
+  </script>
+</body>
+</html>

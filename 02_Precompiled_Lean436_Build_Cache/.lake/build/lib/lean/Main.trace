@@ -1,0 +1,38 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"rs": "51239d4a3513703b.ir.sig",
+  "r": "917e535e39c107ec.ir",
+  "o":
+  ["9d60c11fd170d229.olean",
+   "43b9627cd5715ce6.olean.server",
+   "aefaf979676579a0.olean.private"],
+  "m": true,
+  "i": "155006ef9910b938.ilean",
+  "c": "911d0823cfdf21ef.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/Cli/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/batteries/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/Qq/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/aesop/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/importGraph/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/plausible/.lake/build/lib/lean:/working_dir/c_da9c80e8385aa22f/goldbach-work/lean/.lake/packages/mathlib/.lake/build/lib/lean:/working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/.lake/build/lib/lean /working_dir/c_87d9fc8608ac00f9/.elan_home/toolchains/leanprover--lean4---v4.36.0/bin/lean /working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/Main.lean -o /working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/.lake/build/lib/lean/Main.olean -i /working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/.lake/build/lib/lean/Main.ilean -c /working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/.lake/build/ir/Main.c --setup /working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/.lake/build/ir/Main.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["umou_hd_agsma/umou_verify:extraDep",
+     [["@umou_hd_agsma:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["Umou transitive imports (public)", "1b386e46aa33ca4a"],
+      ["Umou:importArts", "fe20800b8235250e"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["/working_dir/c_5f62c3283468dc47/umou_64_work/lean_project/Main.lean",
+   "e60b5be980e8e82f"],
+  ["options", [["-DautoImplicit=false", "4a85acb881fd49d0"]]],
+  ["isModule: true", "760fcc16989f4b9b"],
+  ["Module.name: Main", "f2a1fd945cf30c62"],
+  ["Package.id?: (some umou_hd_agsma)", "e8081b4879b5c9ef"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "430c7223af9739b5"}

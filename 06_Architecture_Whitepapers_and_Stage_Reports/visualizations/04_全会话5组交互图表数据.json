@@ -1,0 +1,35 @@
+{
+  "chart_1_narrow_strip_sieve_penalty": {
+    "naive_selberg": 1.3306,
+    "breakeven_threshold": 1.0,
+    "umou_role_switched_24_7": 0.5118,
+    "lichtman_153_256_penalty": 0.499525
+  },
+  "chart_2_equidistribution_exponent_evolution": {
+    "bombieri_vinogradov": 0.5,
+    "lichtman_2023": 0.597656,
+    "maynard_2020_fixed": 0.6,
+    "umou_lock_a_target": 0.6123,
+    "pascadi_rp0_limit": 0.625
+  },
+  "chart_3_cubic_collar_decomposition": {
+    "gm_mixed_18_5": 3.6,
+    "wide_collar_2607_728": 3.581044,
+    "lock_b_target_323_91": 3.549451,
+    "discrete_farey_11579_3276": 3.534493,
+    "narrow_zero_freq_peak": 3.387363
+  },
+  "chart_4_heath_brown_k6_smooth_regimes": {
+    "top_octave_iwaniec": 3.831502,
+    "top_octave_wide_collar": 3.581044,
+    "lock_b_target": 3.549451,
+    "low_mid_freq_84_6_percent_closed": 3.549451,
+    "extreme_sigma_1_twelfth_moment": 3.494505
+  },
+  "chart_5_semiprime_2p0_self_convolution": {
+    "unexpanded_baseline": 0.0,
+    "type2_smooth_voronoi_pinched": 0.1,
+    "lock_a_required_373_2500": 0.1492,
+    "type1_self_convolution_achieved_6123_40000": 0.153075
+  }
+}

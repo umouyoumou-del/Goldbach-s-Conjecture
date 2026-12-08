@@ -1,0 +1,5 @@
+Found 76 .lean files in ./umou_64_work/lean_project
+Module 72 LoC: 830, Bytes: 44552
+All 72 Umou_*.lean Math Modules LoC: 44,882
+All 76 .lean files Total LoC: 46,438, Total UTF-8 Bytes: 2,515,551
+[STATIC AUDIT PASS] 76 .lean files (72 formal math modules + Umou.lean + AxiomAudit.lean + Main.lean + lakefile.lean): global autoImplicit=false, 0 sorry, 0 admit, 0 custom axiom/constant/opaque, 0 native_decide, 0 Lean.ofReduceBool, 0 maxRecDepth, 0 Type* / True -> in Modules 56-72!

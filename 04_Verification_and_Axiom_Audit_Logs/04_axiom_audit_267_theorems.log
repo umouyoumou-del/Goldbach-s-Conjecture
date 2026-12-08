@@ -1,0 +1,799 @@
+ℹ [6012/6014] Built AxiomAudit (1.7s)
+info: AxiomAudit.lean:11:0: 'Goldbach.UmouKloostermanMomentReduction.umou_farkas_dual_three_fifths_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:12:0: 'Goldbach.UmouHeathBrownParityAudit.umou_r2_pos_iff_strong_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:13:0: 'Goldbach.UmouParityWallPhase1Audit.umou_phase1_bourgain_watt_frequency_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:14:0: 'Goldbach.UmouLockAQuarticReciprocityClosure.umou_quartic_mellin_flat_paired_reciprocity_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:15:0: 'Goldbach.UmouFlatShellKuznetsovSpectralDecomposition.umou_twisted_kloosterman_crt_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:16:0: 'Goldbach.UmouFlatShellKuznetsovSpectralDecomposition.umou_flat_shell_kuznetsov_three_spectrum_large_sieve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:17:0: 'Goldbach.UmouExecutableFiniteCertificate.isPrimeBelow2025_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:18:0: 'Goldbach.UmouExecutableFiniteCertificate.umou_finite_cert_chunk_1' does not depend on any axioms
+info: AxiomAudit.lean:19:0: 'Goldbach.UmouExecutableFiniteCertificate.umou_executable_finite_cert_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:20:0: 'Goldbach.UmouExecutableFiniteCertificate.umou_33module_cert_discharged_conditional_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:21:0: 'Goldbach.UmouLockBPhase2TopSliverAudit.umou_phase2_bourgain_watt_provenance_and_three_band_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:22:0: 'Goldbach.UmouLockBPhase2TopSliverAudit.umou_34module_phase2_bifurcated_conditional_goldbach_at_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:23:0: 'Goldbach.UmouFareyDispersionAndDualBridgeDecomposition.umou_finset_farey_packet_spike_dispersion_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:24:0: 'Goldbach.UmouFareyDispersionAndDualBridgeDecomposition.umou_path2b_twelfth_moment_packet_sparsity_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:25:0: 'Goldbach.UmouFareyDispersionAndDualBridgeDecomposition.umou_proper_prime_power_weight_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:26:0: 'Goldbach.UmouFareyDispersionAndDualBridgeDecomposition.umou_prime_power_pair_error_le_two_log_mul_proper_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:27:0: 'Goldbach.UmouFareyDispersionAndDualBridgeDecomposition.umou_decomposed_bridge_implies_chebyshev_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:28:0: 'Goldbach.UmouFareyDispersionAndDualBridgeDecomposition.umou_35module_path2b_and_arc_decomposed_conditional_goldbach_at_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:29:0: 'Goldbach.UmouParitySignCalculusToolkit.umou_cauchy_schwarz_l2_parity_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:30:0: 'Goldbach.UmouParitySignCalculusToolkit.umou_liouville_prime_mul_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:31:0: 'Goldbach.UmouParitySignCalculusToolkit.umou_linear_congruence_sieve_parity_blind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:32:0: 'Goldbach.UmouParitySignCalculusToolkit.umou_squarefree_divisors_2310_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:33:0: 'Goldbach.UmouParitySignCalculusToolkit.umou_explicit_coprime6_selberg_mirror_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:34:0: 'Goldbach.UmouPhase2ParitySignAttack.umou_truncated_moebius_low_window_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:35:0: 'Goldbach.UmouPhase2ParitySignAttack.umou_phase2_path2c_mollified_spike_alpha_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:36:0: 'Goldbach.UmouPhase2ParitySignAttack.umou_37module_trifurcated_phase2_conditional_goldbach_at_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:37:0: 'Goldbach.UmouCoupledPath2B2CMollifiedMeanSquare.umou_finset_coupled_mollifier_discrete_l2_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:38:0: 'Goldbach.UmouCoupledPath2B2CMollifiedMeanSquare.umou_coupled_2b2c_halasz_montgomery_length_elimination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:39:0: 'Goldbach.UmouCoupledPath2B2CMollifiedMeanSquare.umou_coupled_2b2c_dfp_twelfth_moment_full_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:40:0: 'Goldbach.UmouCoupledPath2B2CMollifiedMeanSquare.umou_38module_coupled_2b2c_conditional_goldbach_at_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:41:0: 'Goldbach.UmouPhase2CompleteClosureSynthesis.umou_phase2_saddle_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:42:0: 'Goldbach.UmouPhase2CompleteClosureSynthesis.umou_phase2_parameter_free_saddle_envelope_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:43:0: 'Goldbach.UmouPhase2CompleteClosureSynthesis.umou_39module_phase2_completed_conditional_goldbach_at_2002' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:44:0: 'Goldbach.UmouStage3DiscreteCircleAndPrimePowerDischarge.isPrimeBelow10201_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:45:0: 'Goldbach.UmouStage3DiscreteCircleAndPrimePowerDischarge.umou_executable_finite_cert_10000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:46:0: 'Goldbach.UmouStage3DiscreteCircleAndPrimePowerDischarge.umou_circle_char_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:47:0: 'Goldbach.UmouStage3DiscreteCircleAndPrimePowerDischarge.umou_concrete_circle_arc_split_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:48:0: 'Goldbach.UmouStage3DiscreteCircleAndPrimePowerDischarge.umou_discrete_circle_parseval_and_minor_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:49:0: 'Goldbach.UmouStage3DiscreteCircleAndPrimePowerDischarge.umou_unconditional_prime_power_sublinear_discharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:50:0: 'Goldbach.UmouStage3LockASpectralAndIrreducibleCore.umou_finset_annulus_microshell_subdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:51:0: 'Goldbach.UmouStage3LockASpectralAndIrreducibleCore.umou_stage3_lock_a_microshell_and_reciprocity_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:52:0: 'Goldbach.UmouStage3LockASpectralAndIrreducibleCore.umou_stage3_pascadi_level_algebraic_discharge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:53:0: 'Goldbach.UmouStage3LockASpectralAndIrreducibleCore.umou_41module_stage3_asymptotic_three_bridge_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:54:0: 'Goldbach.UmouStage3LockASpectralAndIrreducibleCore.umou_41module_stage3_all_n_conditional_goldbach_at_10000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:55:0: 'Goldbach.UmouStage3MajorArcRamanujanSingularSeries.umou_concrete_major_arc_denominator_q_grouping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:56:0: 'Goldbach.UmouStage3MajorArcRamanujanSingularSeries.umou_ramanujan_sum_kluyver_and_parity_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:57:0: 'Goldbach.UmouStage3MajorArcRamanujanSingularSeries.umou_major_arc_singular_series_extraction_and_euler_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:58:0: 'Goldbach.UmouStage3MajorArcRamanujanSingularSeries.umou_ramanujan_refined_core_implies_irreducible_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:59:0: 'Goldbach.UmouStage3MajorArcRamanujanSingularSeries.umou_42module_stage3_ramanujan_singular_series_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:60:0: 'Goldbach.UmouStage3ChebyshevBinomialZeroTailClosure.umou_chebyshev_theta_le_mul_log_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:61:0: 'Goldbach.UmouStage3ChebyshevBinomialZeroTailClosure.umou_log_two_lt_seven_tenths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:62:0: 'Goldbach.UmouStage3ChebyshevBinomialZeroTailClosure.umou_chebyshev_asymptotic_prime_power_bound_from_390625' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:63:0: 'Goldbach.UmouStage3ChebyshevBinomialZeroTailClosure.umou_unconditional_prime_power_quarter_bound_from_10000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:64:0: 'Goldbach.UmouStage3ChebyshevBinomialZeroTailClosure.umou_43module_stage3_all_n_zero_tail_conditional_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:65:0: 'Goldbach.UmouStage3ChebyshevBinomialZeroTailClosure.umou_43module_stage3_ramanujan_all_n_zero_tail_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:68:0: 'Goldbach.UmouBridge1StagedAssaultBlueprint.umou_bridge1_even_semiprime_physical_coprimality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:69:0: 'Goldbach.UmouBridge1StagedAssaultBlueprint.umou_bridge1_hecke_quartic_clebsch_gordan_identity' depends on axioms: [propext]
+info: AxiomAudit.lean:70:0: 'Goldbach.UmouBridge1StagedAssaultBlueprint.umou_bridge1_dual_sieve_decoupling_eliminates_upper_sieve_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:71:0: 'Goldbach.UmouBridge1StagedAssaultBlueprint.umou_bridge1_decoupled_staged_goldbach_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:72:0: 'Goldbach.UmouBridge1Stage1SatakeLargeShiftStripping.umou_stage1_unramified_dispersion_hecke_and_sym_diagonal_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:73:0: 'Goldbach.UmouBridge1Stage1SatakeLargeShiftStripping.umou_stage1_finite_spectral_clebsch_gordan_ring_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:74:0: 'Goldbach.UmouBridge1Stage1SatakeLargeShiftStripping.umou_stage1_real_hecke_quartic_offdiag_bound_eliminates_p0_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:75:0: 'Goldbach.UmouBridge1Stage1SatakeLargeShiftStripping.umou_stage1_joint_na_dual_polytope_and_7_256_stripping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:76:0: 'Goldbach.UmouBridge1Stage2VanDerCorputDispersionSmoothing.umou_stage2_vandercorput_a_process_master_inequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:77:0: 'Goldbach.UmouBridge1Stage2VanDerCorputDispersionSmoothing.umou_stage2_boxcar_fourier_plancherel_and_chordal_sparsity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:78:0: 'Goldbach.UmouBridge1Stage3MotohashiKuznetsovMicroshellReciprocity.umou_stage3_complex_bezout_modulus_flip_reciprocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:79:0: 'Goldbach.UmouBridge1Stage3MotohashiKuznetsovMicroshellReciprocity.umou_stage3_complex_twisted_kloosterman_crt_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:80:0: 'Goldbach.UmouBridge1Stage3MotohashiKuznetsovMicroshellReciprocity.umou_stage3_50_microshell_cover_and_bhkm_cubic_aggregation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:81:0: 'Goldbach.UmouBridge1Stage3MotohashiKuznetsovMicroshellReciprocity.umou_stage3_dual_cubic_moment_closes_eta_off_and_full_harman_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:82:0: 'Goldbach.UmouBridge1Stage4PascadiVariableModulusBuchstabSieve.umou_stage4_buchstab_finset_piecewise_calculus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:83:0: 'Goldbach.UmouBridge1Stage4PascadiVariableModulusBuchstabSieve.umou_stage4_pascadi_theorem54_variable_level_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:84:0: 'Goldbach.UmouBridge1Stage4PascadiVariableModulusBuchstabSieve.umou_stage4_sub_06123_buchstab_certificates_exceed_point_one_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:85:0: 'Goldbach.UmouBridge1Stage4PascadiVariableModulusBuchstabSieve.umou_47module_bridge1_stage4_buchstab_expanded_budget_all_n_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:86:0: 'Goldbach.UmouBridge1Stage5ReducedResidueKloostermanMasterSynthesis.umou_stage5_discrete_kloosterman_real_and_ramanujan_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:87:0: 'Goldbach.UmouBridge1Stage5ReducedResidueKloostermanMasterSynthesis.umou_stage5_discrete_kloosterman_parseval_and_fourth_moment_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:88:0: 'Goldbach.UmouBridge1Stage5ReducedResidueKloostermanMasterSynthesis.umou_bridge1_five_stage_complete_quantitative_scoreboard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:89:0: 'Goldbach.UmouBridge1Stage5ReducedResidueKloostermanMasterSynthesis.umou_48module_bridge1_five_stage_concrete_buchstab_all_n_goldbach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:90:0: 'Goldbach.UmouBridge1SemanticBindingAndAuditRemediation.umou_hecke_recurrence_implies_sym2_sym4_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:91:0: 'Goldbach.UmouBridge1SemanticBindingAndAuditRemediation.umou_physical_kloosterman_diagonal_zero_and_shift_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:92:0: 'Goldbach.UmouBridge1SemanticBindingAndAuditRemediation.umou_anchored_spectrum_nonempty_and_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:93:0: 'Goldbach.UmouBridge1SemanticBindingAndAuditRemediation.umou_audit_fix_problem_a_diagonal_vs_conditional_offdiag_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:94:0: 'Goldbach.UmouBridge1SemanticBindingAndAuditRemediation.umou_rough_kloosterman_wave_vandercorput_dispersion_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:95:0: 'Goldbach.UmouBridge1SemanticBindingAndAuditRemediation.umou_audit_hardened_bridge1_nonvacuous_buchstab_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:98:0: 'Goldbach.UmouStage4DiscreteBesselFourthMomentExceptionalSet.umou_discrete_bessel_fourth_moment_and_chebyshev_l2_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:99:0: 'Goldbach.UmouStage4DiscreteBesselFourthMomentExceptionalSet.umou_goldbach_exceptional_count_eq_zero_below_10000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:100:0: 'Goldbach.UmouStage4DiscreteBesselFourthMomentExceptionalSet.umou_goldbach_exceptional_set_markov_bessel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:101:0: 'Goldbach.UmouStage4DiscreteBesselFourthMomentExceptionalSet.umou_mpr_19_24_pintz_althofer_7_12_exceptional_set_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:102:0: 'Goldbach.UmouStage4DiscreteBesselFourthMomentExceptionalSet.umou_pintz_althofer_g_theta_closed_form_and_phase_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:103:0: 'Goldbach.UmouStage4DiscreteBesselFourthMomentExceptionalSet.umou_44module_stage4a_exceptional_set_and_grh_barrier_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:104:0: 'Goldbach.UmouStage4SmoothRamanujanSiegelEquivalence.umou_kluyver_local_product_eq_euler_singular_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:105:0: 'Goldbach.UmouStage4SmoothRamanujanSiegelEquivalence.umou_twisted_prime_factor_eq_ratio_mul_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:106:0: 'Goldbach.UmouStage4SmoothRamanujanSiegelEquivalence.umou_twisted_siegel_singular_series_trichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:107:0: 'Goldbach.UmouStage4SmoothRamanujanSiegelEquivalence.umou_siegel_kernel_log_gap_extraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:108:0: 'Goldbach.UmouStage4SmoothRamanujanSiegelEquivalence.umou_bhowmik_grimmelt_sparse_goldbach_siegel_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:109:0: 'Goldbach.UmouStage4SmoothRamanujanSiegelEquivalence.umou_45module_stage4ab_complete_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:110:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_zero_density_7_10_crossover_and_piecewise_splicing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:111:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_two_scale_short_interval_exponent_laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:112:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_short_interval_goldbach_4_49_benchmarks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:113:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_unconditional_unit_short_interval_goldbach_below_9998' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:114:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_combinatorial_two_scale_short_interval_pigeonhole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:115:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_two_scale_pigeonhole_short_interval_goldbach_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:116:0: 'Goldbach.UmouStage4PiecewiseZeroDensityShortIntervalGoldbach.umou_stage4_complete_trilogy_29modules_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:117:0: 'Goldbach.UmouStage4DoubledSquaresPerelliPintzExceptionalSet.umou_doubled_squares_low_range_zero_below_10082' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:118:0: 'Goldbach.UmouStage4DoubledSquaresPerelliPintzExceptionalSet.umou_discrete_circle_doubled_square_double_cauchy_schwarz_l4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:119:0: 'Goldbach.UmouStage4DoubledSquaresPerelliPintzExceptionalSet.umou_doubled_squares_dyadic_master_bound_and_grh_triviality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:120:0: 'Goldbach.UmouStage4DoubledSquaresPerelliPintzExceptionalSet.umou_perelli_pintz_doubled_squares_19_24_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:121:0: 'Goldbach.UmouStage4DoubledSquaresPerelliPintzExceptionalSet.umou_30modules_complete_goldbach_reduction_grand_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:124:0: 'Goldbach.UmouBridge2Stage1PageDeuringHeilbronnSiegelChannel.umou_bridge2_page_uniqueness_and_deuring_heilbronn_repulsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:125:0: 'Goldbach.UmouBridge2Stage1PageDeuringHeilbronnSiegelChannel.umou_bridge2_buchstab_singular_series_off_progression_siegel_immunity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:126:0: 'Goldbach.UmouBridge2Stage1PageDeuringHeilbronnSiegelChannel.umou_bridge2_pdh_decomposed_discharges_monolithic_bridge2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:127:0: 'Goldbach.UmouUnified38ModulesCompleteGrandMasterSynthesis.umou_38formal_modules_dual_session_unified_grand_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:128:0: 'Goldbach.UmouBridge2Stage2SingularSeriesTailConvergence.umou_ramanujan_singular_series_tail_unconditional_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:129:0: 'Goldbach.UmouBridge2Stage2SingularSeriesTailConvergence.umou_infinite_singular_series_summable_and_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:130:0: 'Goldbach.UmouBridge2Stage2SingularSeriesTailConvergence.umou_modulus_truncated_and_infinite_singular_series_theorems' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:131:0: 'Goldbach.UmouBridge2Stage2SingularSeriesTailConvergence.umou_bridge2_stage2_strips_truncation_error_from_pdh_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:132:0: 'Goldbach.UmouBridge2Stage2SingularSeriesTailConvergence.umou_39formal_modules_truncation_stripped_grand_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:133:0: 'Goldbach.UmouBridge2Stage3ExplicitArchimedeanAndSWReduction.umou_bridge2_stage3_rational_center_ramanujan_and_mod_q_parseval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:134:0: 'Goldbach.UmouBridge2Stage3ExplicitArchimedeanAndSWReduction.umou_bridge2_stage3_discrete_abel_partial_summation_and_arc_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:135:0: 'Goldbach.UmouBridge2Stage3ExplicitArchimedeanAndSWReduction.umou_bridge2_stage3_archimedean_convolution_and_window_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:136:0: 'Goldbach.UmouBridge2Stage3ExplicitArchimedeanAndSWReduction.umou_bridge2_three_stage_pure_ap_discrepancy_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:137:0: 'Goldbach.UmouBridge2Stage3ExplicitArchimedeanAndSWReduction.umou_40formal_modules_bridge1_5stage_bridge2_3stage_stage4_grand_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:138:0: 'Goldbach.UmouBridge2Stage4BarbanDavenportHalberstamCoupling.umou_bridge2_stage4_squarefree_totient_reciprocal_log_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:139:0: 'Goldbach.UmouBridge2Stage4BarbanDavenportHalberstamCoupling.umou_bridge2_stage4_double_cauchy_schwarz_bdh_major_arc_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:140:0: 'Goldbach.UmouBridge2Stage4BarbanDavenportHalberstamCoupling.umou_bridge2_stage4_pintz_four_ninths_reciprocal_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:141:0: 'Goldbach.UmouBridge2Stage4BarbanDavenportHalberstamCoupling.umou_bridge2_stage4_bdh_variance_discharges_stage3_ap_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:142:0: 'Goldbach.UmouBridge2Stage5FareyLargeSieveGallagherAndBridge2MasterTheorem.umou_bridge2_stage5_farey_spacing_and_discrete_additive_large_sieve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:143:0: 'Goldbach.UmouBridge2Stage5FareyLargeSieveGallagherAndBridge2MasterTheorem.umou_bridge2_stage5_constant_four_discrete_gallagher_lemma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:144:0: 'Goldbach.UmouBridge2Stage5FareyLargeSieveGallagherAndBridge2MasterTheorem.umou_bridge2_stage5_pythagorean_variance_orthogonal_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:145:0: 'Goldbach.UmouBridge2Stage5FareyLargeSieveGallagherAndBridge2MasterTheorem.umou_bridge2_stage5_golden_operating_point_71_168' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:146:0: 'Goldbach.UmouBridge2Stage5FareyLargeSieveGallagherAndBridge2MasterTheorem.umou_bridge2_five_stage_and_audit_hardened_bridge1_master_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:149:0: 'Goldbach.UmouBridge3Stage1UnsignedParsevalBarrierAndSignedDualKernel.umou_bridge3_stage1_chebyshev_lower_and_unsigned_parseval_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:150:0: 'Goldbach.UmouBridge3Stage1UnsignedParsevalBarrierAndSignedDualKernel.umou_bridge3_stage1_signed_dual_interference_kernel_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:151:0: 'Goldbach.UmouBridge3Stage1UnsignedParsevalBarrierAndSignedDualKernel.umou_bridge3_stage1_phase_cancellation_deficit_and_necessity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:152:0: 'Goldbach.UmouBridge3Stage1UnsignedParsevalBarrierAndSignedDualKernel.umou_bridge3_stage1_pure_prime_minor_arc_unconditional_stripping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:153:0: 'Goldbach.UmouBridge3Stage1UnsignedParsevalBarrierAndSignedDualKernel.umou_bridge3_stage1_audit_hardened_three_bridge_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:154:0: 'Goldbach.UmouBridge3Stage2DirichletRationalApproximationAndTypeISmoothing.umou_bridge3_stage2_dirichlet_pigeonhole_rational_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:155:0: 'Goldbach.UmouBridge3Stage2DirichletRationalApproximationAndTypeISmoothing.umou_bridge3_stage2_minor_arc_medium_denominator_farey_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:156:0: 'Goldbach.UmouBridge3Stage2DirichletRationalApproximationAndTypeISmoothing.umou_bridge3_stage2_vinogradov_type1_minor_arc_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:157:0: 'Goldbach.UmouBridge3Stage2DirichletRationalApproximationAndTypeISmoothing.umou_bridge3_stage2_hb6_zero_remainder_exponential_sum_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:158:0: 'Goldbach.UmouBridge3Stage2DirichletRationalApproximationAndTypeISmoothing.umou_bridge3_stage2_pure_type2_medium_farey_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:159:0: 'Goldbach.UmouBridge3Stage3MinorArcConcentrationFunctionalAndExceptionalSetUnification.umou_bridge3_stage3_dyadic_gauge_invariance_and_bessel_fourth_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:160:0: 'Goldbach.UmouBridge3Stage3MinorArcConcentrationFunctionalAndExceptionalSetUnification.umou_bridge3_stage3_concentration_functional_simplex_and_herfindahl_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:161:0: 'Goldbach.UmouBridge3Stage3MinorArcConcentrationFunctionalAndExceptionalSetUnification.umou_bridge3_stage3_concrete_7_12_exceptional_set_and_renyi_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:162:0: 'Goldbach.UmouBridge3Stage3MinorArcConcentrationFunctionalAndExceptionalSetUnification.umou_bridge3_stage3_pointwise_crossover_7_12_and_grh_1_2_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:163:0: 'Goldbach.UmouBridge3Stage3MinorArcConcentrationFunctionalAndExceptionalSetUnification.umou_bridge3_stage3_bidirectional_exceptional_and_pointwise_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:164:0: 'Goldbach.UmouBridge3Stage4SignPreservingSelbergDamperAndLogBarrierElimination.umou_bridge3_stage4_pure_prime_log_sparsity_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:165:0: 'Goldbach.UmouBridge3Stage4SignPreservingSelbergDamperAndLogBarrierElimination.umou_bridge3_stage4_sign_preserving_selberg_envelope_positivity_and_prime_locking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:166:0: 'Goldbach.UmouBridge3Stage4SignPreservingSelbergDamperAndLogBarrierElimination.umou_bridge3_stage4_selberg_envelope_bilinear_type1_expansion_and_minor_arc_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:167:0: 'Goldbach.UmouBridge3Stage4SignPreservingSelbergDamperAndLogBarrierElimination.umou_bridge3_stage4_balanced_prime_fluctuation_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:168:0: 'Goldbach.UmouBridge3Stage4SignPreservingSelbergDamperAndLogBarrierElimination.umou_bridge3_stage4_log_free_damper_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:169:0: 'Goldbach.UmouBridge3Stage5AntiVacuityMetaAuditAndThreeBridgeGrandFinale.umou_bridge3_stage5_minor_arc_set_quarter_circle_nonvacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:170:0: 'Goldbach.UmouBridge3Stage5AntiVacuityMetaAuditAndThreeBridgeGrandFinale.umou_bridge3_master_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:171:0: 'Goldbach.UmouBridge3Stage5AntiVacuityMetaAuditAndThreeBridgeGrandFinale.umou_bridge3_stage5_six_point_anti_vacuity_meta_audit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:172:0: 'Goldbach.UmouBridge3Stage5AntiVacuityMetaAuditAndThreeBridgeGrandFinale.umou_bridge3_stage5_three_regime_rational_budget_and_finite_splicing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:173:0: 'Goldbach.UmouBridge3Stage5AntiVacuityMetaAuditAndThreeBridgeGrandFinale.umou_hd_agsma_48_module_audit_hardened_three_bridge_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:176:0: 'Goldbach.UmouBarrier1StageAGelbartJacquetKimLiftAndInverseKuznetsovReduction.umou_barrier1_stageA_chebyshev_sym2_sym4_euler_factor_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:177:0: 'Goldbach.UmouBarrier1StageAGelbartJacquetKimLiftAndInverseKuznetsovReduction.umou_barrier1_stageA_hecke_triple_product_linearization_and_zero_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:178:0: 'Goldbach.UmouBarrier1StageAGelbartJacquetKimLiftAndInverseKuznetsovReduction.umou_barrier1_stageA_kloosterman_twisted_mul_and_ramanujan_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:179:0: 'Goldbach.UmouBarrier1StageAGelbartJacquetKimLiftAndInverseKuznetsovReduction.umou_barrier1_stageA_sym2_sym4_offdiag_iff_unramified_degenerate_kloosterman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:180:0: 'Goldbach.UmouBarrier1StageAGelbartJacquetKimLiftAndInverseKuznetsovReduction.umou_barrier1_stageA_pure_kloosterman_bridge1_and_49_module_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:181:0: 'Goldbach.UmouBarrier1StageBPrimeWindowLargeSieveAndAlmostAllSemiprimeStripping.umou_barrier1_stageB_weyl_quadratic_gauss_and_shifted_kloosterman_l2_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:182:0: 'Goldbach.UmouBarrier1StageBPrimeWindowLargeSieveAndAlmostAllSemiprimeStripping.umou_barrier1_stageB_rankin_selberg_almost_all_semiprime_stripping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:183:0: 'Goldbach.UmouBarrier1StageBPrimeWindowLargeSieveAndAlmostAllSemiprimeStripping.umou_barrier1_stageB_dual_spectral_large_sieve_strict_constant_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:184:0: 'Goldbach.UmouBarrier1StageBPrimeWindowLargeSieveAndAlmostAllSemiprimeStripping.umou_barrier1_stageB_micro_allowance_buchstab_rational_budget_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:185:0: 'Goldbach.UmouBarrier1StageBPrimeWindowLargeSieveAndAlmostAllSemiprimeStripping.umou_barrier1_stageB_50_module_exceptional_set_without_pointwise_sym2_sym4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:186:0: 'Goldbach.UmouBarrier1StageCBezoutReciprocityGL1TwistAndBarrier1Elimination.umou_barrier1_stageC_bezout_estermann_modulus_flip_reciprocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:187:0: 'Goldbach.UmouBarrier1StageCBezoutReciprocityGL1TwistAndBarrier1Elimination.umou_gl1_complete_dual_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:188:0: 'Goldbach.UmouBarrier1StageCBezoutReciprocityGL1TwistAndBarrier1Elimination.umou_barrier1_stageC_gl1_dirichlet_gauss_expansion_and_unit_norm_p0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:189:0: 'Goldbach.UmouBarrier1StageCBezoutReciprocityGL1TwistAndBarrier1Elimination.umou_barrier1_stageC_gl1_twist_absorbs_and_eliminates_barrier1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:192:0: 'Goldbach.UmouBarrier2StageATriplyWellFactorableModuliAndTwistedKloostermanFactorization.umou_barrier2_stageA_squarefree_coprime_and_buchstab_twf_subthird_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:193:0: 'Goldbach.UmouBarrier2StageATriplyWellFactorableModuliAndTwistedKloostermanFactorization.umou_barrier2_stageA_three_way_symmetric_bezout_circle_reciprocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:194:0: 'Goldbach.UmouBarrier2StageATriplyWellFactorableModuliAndTwistedKloostermanFactorization.umou_barrier2_stageA_three_factor_twisted_kloosterman_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:195:0: 'Goldbach.UmouBarrier2StageATriplyWellFactorableModuliAndTwistedKloostermanFactorization.umou_barrier2_stageA_subthird_conductor_twf_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:196:0: 'Goldbach.UmouBarrier2StageATriplyWellFactorableModuliAndTwistedKloostermanFactorization.umou_hd_agsma_52_module_three_barrier_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:197:0: 'Goldbach.UmouBarrier2StageBSixLayerBuchstabHarmanSieveAndThresholdRelaxation.umou_barrier2_stageB_exact_finset_buchstab_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:198:0: 'Goldbach.UmouBarrier2StageBSixLayerBuchstabHarmanSieveAndThresholdRelaxation.umou_barrier2_stageB_six_layer_harman_discarding_combinatorial_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:199:0: 'Goldbach.UmouBarrier2StageBSixLayerBuchstabHarmanSieveAndThresholdRelaxation.umou_barrier2_stageB_harman_pocket_sub27_twf_and_positive_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:200:0: 'Goldbach.UmouBarrier2StageBSixLayerBuchstabHarmanSieveAndThresholdRelaxation.umou_barrier2_stageB_threshold_relaxation_6020_cuts_world_record_gap_70_percent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:201:0: 'Goldbach.UmouBarrier2StageBSixLayerBuchstabHarmanSieveAndThresholdRelaxation.umou_hd_agsma_53_module_relaxed_three_barrier_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:202:0: 'Goldbach.UmouBarrier2StageCSubHalfGoldenMajorArcBypassAndTwoBarrierReduction.umou_barrier2_stageC_golden_cutoff_strictly_below_unconditional_bv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:203:0: 'Goldbach.UmouBarrier2StageCSubHalfGoldenMajorArcBypassAndTwoBarrierReduction.umou_barrier2_stageC_direct_euler_major_arc_surplus_without_barrier2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:204:0: 'Goldbach.UmouBarrier2StageCSubHalfGoldenMajorArcBypassAndTwoBarrierReduction.umou_barrier2_stageC_two_barrier_pure_circle_master_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:207:0: 'Goldbach.UmouBarrier3StageASiegelCharacterParityDichotomyAndLargeConductorDecay.umou_barrier3_stageA_even_real_character_amplifies_critical_progression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:208:0: 'Goldbach.UmouBarrier3StageASiegelCharacterParityDichotomyAndLargeConductorDecay.umou_barrier3_stageA_odd_prime_jacobsthal_character_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:209:0: 'Goldbach.UmouBarrier3StageASiegelCharacterParityDichotomyAndLargeConductorDecay.umou_odd_squarefree_twin_euler_lt_five_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:210:0: 'Goldbach.UmouBarrier3StageASiegelCharacterParityDichotomyAndLargeConductorDecay.umou_barrier3_stageA_large_unshared_conductor_zero_siegel_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:211:0: 'Goldbach.UmouBarrier3StageASiegelCharacterParityDichotomyAndLargeConductorDecay.umou_barrier3_stageA_ultra_narrow_odd_siegel_corner_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:212:0: 'Goldbach.UmouBarrier3StageASiegelCharacterParityDichotomyAndLargeConductorDecay.umou_hd_agsma_55_module_two_barrier_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:213:0: 'Goldbach.UmouBarrier3StageBDeuringHeilbronnRepulsionAndSmallConductorBounds.umou_small_conductor_3_5_15_and_lt17_dirichlet_block_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:214:0: 'Goldbach.UmouBarrier3StageBDeuringHeilbronnRepulsionAndSmallConductorBounds.umou_odd_squarefree_lt_17_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:215:0: 'Goldbach.UmouBarrier3StageBDeuringHeilbronnRepulsionAndSmallConductorBounds.umou_audit_hardened_q1_ge_17_narrow_corner_forces_shared_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:216:0: 'Goldbach.UmouBarrier3StageBDeuringHeilbronnRepulsionAndSmallConductorBounds.umou_siegel_exponential_gap_rational_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:217:0: 'Goldbach.UmouBarrier3StageBDeuringHeilbronnRepulsionAndSmallConductorBounds.umou_deuring_heilbronn_repulsion_superlinear_hedging' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:218:0: 'Goldbach.UmouBarrier3StageCEffectiveThresholdAndSingleBarrierFinale.umou_exp_neg_two_le_one_fifth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:219:0: 'Goldbach.UmouBarrier3StageCEffectiveThresholdAndSingleBarrierFinale.umou_bounded_conductor_effective_ggz_threshold_construction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:220:0: 'Goldbach.UmouBarrier3StageCEffectiveThresholdAndSingleBarrierFinale.umou_single_exceptional_modulus_corner_divisibility_and_48N_sparsity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:221:0: 'Goldbach.UmouBarrier3StageCEffectiveThresholdAndSingleBarrierFinale.umou_barrier3_stageC_audit_hardened_single_barrier_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:224:0: 'Goldbach.UmouBarrier4StageAChangLargeSpectrumAndBohrResonanceExtraction.umou_chang_large_spectrum_plancherel_card_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:225:0: 'Goldbach.UmouBarrier4StageAChangLargeSpectrumAndBohrResonanceExtraction.umou_minor_arc_large_spectrum_resonance_extraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:226:0: 'Goldbach.UmouBarrier4StageAChangLargeSpectrumAndBohrResonanceExtraction.umou_full_circle_fourth_moment_eq_additive_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:227:0: 'Goldbach.UmouBarrier4StageAChangLargeSpectrumAndBohrResonanceExtraction.umou_discrete_bohr_set_nonempty_symmetric_and_shift_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:228:0: 'Goldbach.UmouBarrier4StageBBourgainGreenRestrictionAndHighMomentCompression.umou_minor_arc_even_moment_sup_l2_interpolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:229:0: 'Goldbach.UmouBarrier4StageBBourgainGreenRestrictionAndHighMomentCompression.umou_bourgain_green_restriction_endpoint_collapse_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:230:0: 'Goldbach.UmouBarrier4StageBBourgainGreenRestrictionAndHighMomentCompression.umou_selberg_envelope_high_moment_calibrated_exponent_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:231:0: 'Goldbach.UmouBarrier4StageBBourgainGreenRestrictionAndHighMomentCompression.umou_high_order_collision_dissipation_subpower_exceptional_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:232:0: 'Goldbach.UmouBarrier4StageCGreenTaoZieglerInverseAndMajorArcExclusion.umou_dyadic_major_plus_minor_eq_binary_shift_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:233:0: 'Goldbach.UmouBarrier4StageCGreenTaoZieglerInverseAndMajorArcExclusion.umou_dyadic_minor_sq_le_fourth_moment_le_additive_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:234:0: 'Goldbach.UmouBarrier4StageCGreenTaoZieglerInverseAndMajorArcExclusion.umou_low_complexity_rational_major_arc_absorption_and_minor_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:235:0: 'Goldbach.UmouBarrier4StageCGreenTaoZieglerInverseAndMajorArcExclusion.umou_audit_hardened_dyadic_quarter_circle_and_medium_farey_locking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:236:0: 'Goldbach.UmouBarrier4StageDMediumFareySignedBilinearDecorrelationAndGrandFinale.umou_farey_arc_sum_disjointness_and_canonical_min_denom_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:237:0: 'Goldbach.UmouBarrier4StageDMediumFareySignedBilinearDecorrelationAndGrandFinale.umou_mod_q_principal_character_shift_ramanujan_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:238:0: 'Goldbach.UmouBarrier4StageDMediumFareySignedBilinearDecorrelationAndGrandFinale.umou_diagonal_conjugate_character_pair_ramanujan_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:239:0: 'Goldbach.UmouBarrier4StageDMediumFareySignedBilinearDecorrelationAndGrandFinale.umou_stage_iv_d_off_diagonal_gauss_core_grand_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:242:0: 'Goldbach.UmouUnimodularShiftedDivisorSchurLaplacianAndChamberCollapse.umou_shifted_divisor_incidence_block_structure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:243:0: 'Goldbach.UmouUnimodularShiftedDivisorSchurLaplacianAndChamberCollapse.umou_anti_triangular_block_matrix_exact_two_sided_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:244:0: 'Goldbach.UmouUnimodularShiftedDivisorSchurLaplacianAndChamberCollapse.umou_half_space_reflected_von_mangoldt_laplacian_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:245:0: 'Goldbach.UmouUnimodularShiftedDivisorSchurLaplacianAndChamberCollapse.umou_odd_quotient_chamber_indegree_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:246:0: 'Goldbach.UmouUnimodularShiftedDivisorSchurLaplacianAndChamberCollapse.umou_mod4_two_square_obstruction_and_four_square_prime_surjectivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:247:0: 'Goldbach.UmouCubeRootPreSiftedChamberPinchAndSemiprimeDichotomy.umou_cube_root_presifted_coprimality_all_integers_up_to_z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:248:0: 'Goldbach.UmouCubeRootPreSiftedChamberPinchAndSemiprimeDichotomy.umou_cube_root_presifted_omega_ge_three_complete_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:249:0: 'Goldbach.UmouCubeRootPreSiftedChamberPinchAndSemiprimeDichotomy.umou_cube_root_presifted_exact_prime_or_pinched_semiprime_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:250:0: 'Goldbach.UmouCubeRootPreSiftedChamberPinchAndSemiprimeDichotomy.umou_two_sided_pinch_renormalized_balance_and_non_monopoly_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:251:0: 'Goldbach.UmouBilateralReflectedPreSiftingAndShiftConjugateHilbertCriterion.umou_bilateral_reflected_presifting_zero_loss_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:252:0: 'Goldbach.UmouBilateralReflectedPreSiftingAndShiftConjugateHilbertCriterion.umou_shift_phase_conjugation_and_hilbert_inner_product_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:253:0: 'Goldbach.UmouBilateralReflectedPreSiftingAndShiftConjugateHilbertCriterion.umou_bilateral_hilbert_norm_squeeze_goldbach_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:254:0: 'Goldbach.UmouBilateralReflectedPreSiftingAndShiftConjugateHilbertCriterion.umou_benchmark_200_and_three_in_one_clean_room_audit_hardening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:255:0: 'Goldbach.UmouBilateralReflectedPreSiftingAndShiftConjugateHilbertCriterion.umou_hd_agsma_64_module_bilateral_hilbert_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:256:0: 'Goldbach.UmouBilateralParityTangencyAndTypeIIBilinearBreakingCriterion.umou_bilateral_presifting_normalized_sieve_bounds_properties' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:257:0: 'Goldbach.UmouBilateralParityTangencyAndTypeIIBilinearBreakingCriterion.umou_eh_theta_one_dual_liouville_parity_tangency_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:258:0: 'Goldbach.UmouBilateralParityTangencyAndTypeIIBilinearBreakingCriterion.umou_type_ii_bilinear_parity_breaking_crossover_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:259:0: 'Goldbach.UmouBilateralParityTangencyAndTypeIIBilinearBreakingCriterion.umou_bilateral_11_22_semiprime_exact_conservation_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:260:0: 'Goldbach.UmouBilateralParityTangencyAndTypeIIBilinearBreakingCriterion.umou_sub_eh_seven_eighths_22_surplus_gap_crossing_and_65_module_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:263:0: 'Goldbach.UmouFourthRootPositiveDenominatorHadamardChowlaAndAtomicTriad.umou_fourth_root_presifted_big_omega_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:264:0: 'Goldbach.UmouFourthRootPositiveDenominatorHadamardChowlaAndAtomicTriad.umou_fourth_root_lichtman_positive_denominator_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:265:0: 'Goldbach.UmouFourthRootPositiveDenominatorHadamardChowlaAndAtomicTriad.umou_hadamard_chowla_determinant_covariance_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:266:0: 'Goldbach.UmouFourthRootPositiveDenominatorHadamardChowlaAndAtomicTriad.umou_lambda2_wedge_and_vaughan_bc_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:267:0: 'Goldbach.UmouFourthRootPositiveDenominatorHadamardChowlaAndAtomicTriad.umou_atomic_triad_equivalence_and_66_module_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:270:0: 'Goldbach.UmouReflectionInvolutionParityPlateauAndHybridMinorArcErasure.umou_reflection_involution_orthogonal_parity_energy_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:271:0: 'Goldbach.UmouReflectionInvolutionParityPlateauAndHybridMinorArcErasure.umou_continuum_parity_plateau_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:272:0: 'Goldbach.UmouReflectionInvolutionParityPlateauAndHybridMinorArcErasure.umou_hybrid_major_arc_erasure_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:273:0: 'Goldbach.UmouReflectionInvolutionParityPlateauAndHybridMinorArcErasure.umou_fourth_root_omega3_excision_activates_chowla' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:274:0: 'Goldbach.UmouReflectionInvolutionParityPlateauAndHybridMinorArcErasure.umou_radical_smooth_duality_and_67_module_grand_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:277:0: 'Goldbach.UmouFilteredSiegelPositivityAndBezoutCRTPhaseDecoupling.umou_filtered_siegel_positivity_and_capture_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:278:0: 'Goldbach.UmouFilteredSiegelPositivityAndBezoutCRTPhaseDecoupling.umou_four_var_determinant_quotient_and_bezout_crt_phase_decoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:279:0: 'Goldbach.UmouFilteredSiegelPositivityAndBezoutCRTPhaseDecoupling.umou_bilateral_type_i_piecewise_exponent_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:280:0: 'Goldbach.UmouFilteredSiegelPositivityAndBezoutCRTPhaseDecoupling.umou_chen_switched_high_beta_physical_excision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:281:0: 'Goldbach.UmouFilteredSiegelPositivityAndBezoutCRTPhaseDecoupling.umou_odd_real_char_alignment_obstruction_and_shrunk_window_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:284:0: 'Goldbach.UmouFenchelFredholmBooleanVariationalAndPGL2BiInvolutionSpectrum.umou_fenchel_fredholm_boolean_variational_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:285:0: 'Goldbach.UmouFenchelFredholmBooleanVariationalAndPGL2BiInvolutionSpectrum.umou_variational_gradient_parity_threshold_and_siegel_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:286:0: 'Goldbach.UmouFenchelFredholmBooleanVariationalAndPGL2BiInvolutionSpectrum.umou_pgl2_bi_involution_self_adjoint_discriminant_and_trace_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:287:0: 'Goldbach.UmouFenchelFredholmBooleanVariationalAndPGL2BiInvolutionSpectrum.umou_two_generator_hecke_closed_orbit_unit_eigenvalue_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:288:0: 'Goldbach.UmouFenchelFredholmBooleanVariationalAndPGL2BiInvolutionSpectrum.umou_multi_generator_cross_collision_rms_collapse_and_intertwining_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:291:0: 'Goldbach.UmouLocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion.umou_prime_modulus_local_siegel_zero_locus_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:292:0: 'Goldbach.UmouLocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion.umou_two_three_adic_parity_double_boost_and_quarantine_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:293:0: 'Goldbach.UmouLocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion.umou_shift_averaged_even_leakage_exact_lower_bound_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:294:0: 'Goldbach.UmouLocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion.umou_cubic_presieve_omega_three_annihilation_and_sign_locking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:295:0: 'Goldbach.UmouLocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion.umou_scale_cancellation_and_siegel_purity_inversion_finale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:298:0: 'Goldbach.UmouQuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum.umou_four_prime_quarter_circle_hard_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:299:0: 'Goldbach.UmouQuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum.umou_hyperbolic_rank_one_orthogonal_peeling_and_spectral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:300:0: 'Goldbach.UmouQuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum.umou_dual_extreme_boolean_vector_sieve_and_eh_unilateral_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:301:0: 'Goldbach.UmouQuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum.umou_half_angle_bezout_gauge_hermitian_self_adjointness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:302:0: 'Goldbach.UmouQuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum.umou_goldbach_grand_finale_dual_atom_capstone_theorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:305:0: 'Goldbach.UmouBilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.umou_bilateral_conservation_closed_form_four_by_four_inversion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:306:0: 'Goldbach.UmouBilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.umou_reflection_pigeonhole_half_density_and_farkas_trilemma_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:307:0: 'Goldbach.UmouBilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.umou_double_bezout_fixed_modulus_four_cycle_folding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:308:0: 'Goldbach.UmouBilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.umou_compact_core_four_cycle_zero_collision_frequency_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AxiomAudit.lean:309:0: 'Goldbach.UmouBilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.umou_cauchy_interlacing_principal_submatrix_zero_prime_norm_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (6014 jobs).
