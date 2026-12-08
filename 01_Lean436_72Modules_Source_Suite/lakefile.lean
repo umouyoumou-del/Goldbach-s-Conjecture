@@ -18,6 +18,7 @@ lean_lib UmouGoldbach where
     `Umou.Umou_LocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion,
     `Umou.Umou_QuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum,
     `Umou.Umou_BilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding,
+    `Umou.Umou_FixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching,
     `Umou_KloostermanMomentReduction,
     `Umou_FinalGoldbachAssault,
     `Umou_NonArchimedeanHeckeSieve,

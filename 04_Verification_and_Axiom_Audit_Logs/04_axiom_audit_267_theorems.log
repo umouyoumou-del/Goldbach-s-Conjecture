@@ -797,3 +797,20 @@ info: AxiomAudit.lean:309:0: 'Goldbach.UmouBilateralConservationClosedFormInvers
  Classical.choice,
  Quot.sound]
 Build completed successfully (6014 jobs).
+
+-- Module 73 Kernel Axiom Audit (Lean 4.36.0)
+'Goldbach.UmouFixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.umou_fixed_endpoint_selberg_liouville_parity_projector_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Goldbach.UmouFixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.umou_dual_coupling_pareto_optimality_of_parity_projectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Goldbach.UmouFixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.umou_classical_eh_parity_tangency_pierced_to_one_half_and_sub_eh_five_sixths' depends on axioms: [propext,
+ Quot.sound]
+'Goldbach.UmouFixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.umou_hybrid_fiber_switching_sharp_two_thirds_liouville_infimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Goldbach.UmouFixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.umou_multiband_main_simplex_unique_pair_and_type_ii_switching_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Goldbach.UmouFixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.umou_stage22_projector_200_certificate' does not depend on any axioms

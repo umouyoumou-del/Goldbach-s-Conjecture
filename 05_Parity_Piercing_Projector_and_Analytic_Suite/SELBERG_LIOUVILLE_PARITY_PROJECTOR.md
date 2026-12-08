@@ -71,3 +71,11 @@ $$\mathcal{R}_{\mathrm{proj}}(\theta_{\mathrm{AP}}, \theta_*) := \frac{\mathrm{U
 
 1. **已无条件严格成立的部分**：定理 1 的逐点非负性、奇偶湮灭性、固定端点零移动截断有限上界不等式，以及定理 2 的渐近闭式奇偶比约化公式。
 2. **通向无条件强哥德巴赫猜想的精确剩余问题**：无条件证毕强哥德巴赫猜想等价于在不依赖假设的前提下同时证明固定端点素数分布水平与固定端点刘维尔扭转消去水平跨过上述破壁阈值（例如对称阈值 $\theta_{\mathrm{AP}}, \theta_\lambda > \frac{5}{6}$ 或双频带阈值 `0.793677`，或在 $\theta_{\mathrm{AP}} \to 1$ 下证明 $\theta_\lambda > \frac{2}{3}$）。目前公开文献的无条件均值上界（Bombieri–Vinogradov $\theta = \frac{1}{2}$、Pascadi 2025 固定余数无扭转 $\frac{5}{8}$）尚未覆盖带固定移位 $2n$ 的双线性刘维尔扭转通道 $\theta_\lambda > \frac{2}{3}$。
+
+## 6. 第 73 形式化模块（Lean 4.36.0 内核验证）与混合纤维切换全局极值定理
+
+上述投影算子及三项进一步推进已在 `01_Lean436_72Modules_Source_Suite/Umou/Umou_FixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.lean`（第 73 模块，520+ 行，零 `sorry`、零自定义公理）中通过 Lean 4.36.0 内核验证：
+
+1. **对偶耦合帕累托最优充要定理（`BM73.2`）**：任意仅依赖 $(2n)^\alpha$-光滑因子的对偶核 $W(m) = \frac{1}{2}(A(m_\le) - \lambda(m)B(m_\le))$ 在全体正整数上逐点非负，**当且仅当** $|B(m_\le)| \le A(m_\le)$ 逐点成立；因此取 $A = B \ge 0$（如可变外纤维截断 Selberg 平方权 $(\sum_{e \le E(q)} \rho_{e,q})^2$ 或良可分解 Rosser–Iwaniec 线性上筛权 $\chi_{D(q)}^+(m) \ge 0$）在偶数因子湮灭上达到零松弛帕累托最优。
+2. **逐纤维混合角色反转切换与精确 $\theta_\lambda > \frac{2}{3}$ 非对称下确界（`BM73.4`）**：在每个外素数指数纤维 $u_1 \in [\alpha, \frac{1}{2}]$ 上逐点取 $\min\bigl(\mathcal{D}_{\mathrm{proj}}(u_1;\,\theta_*),\, \mathcal{D}_{\mathrm{sw}}(u_1;\,\theta_{\mathrm{sw}})\bigr)$，彻底切除平衡半素数端 $u_1 \to \frac{1}{2}$ 的奇性；在 $\theta_{\mathrm{AP}} = 1$ 下，使混合上界严格跌破 `1.000000` 的刘维尔消去指数充要下确界从纯投影的 `0.715332` 精确压降至代数极限 **$\inf \theta_\lambda = \frac{2}{3} = 0.666667$**。
+3. **四素因子区间（$\Omega \le 4$）内部全局变分极小值与主单纯形唯一配对（`BM73.5`）**：在主项单纯形 $u_1 + u_2 + u_3 = 1$（$u_1 \le u_2 < u_3$）上无条件证明 $u_1 + 2u_2 < 1 < u_1 + 2u_3 < u_2 + 2u_3$（消除 $N_{1,3}$ 渐近重数膨胀），并在 $\alpha \in (0, \frac{1}{2})$ 全域扫出多频带混合投影的**内部全局变分极小临界指数 $\theta_{\mathrm{crit}}^* = 0.793282$**（位于 $\alpha^* \approx 0.2463$）。

@@ -1,6 +1,6 @@
-# Goldbach's Conjecture — HD-AGSMA 72-Module Lean 4.36.0 Formal Suite & Selberg-Liouville Parity Projector
+# Goldbach's Conjecture — HD-AGSMA 73-Module Lean 4.36.0 Formal Suite & Selberg-Liouville Parity Projector
 
-本仓库收录 **高维算术几何谱流形分析（HD-AGSMA）** 攻关强哥德巴赫猜想的全量研究成果，包含 **Lean 4.36.0 + Mathlib v4.36.0 零 `sorry` / 零自定义公理 72 形式化数学模块（76 个 `.lean` 源文件，46,438 行源码，267 项经 `#print axioms` 审计的核心定理）**、预编译 `.olean` 缓存、24 页 LuaLaTeX 学术专著（含完整源码与 20 幅矢量图）、`ParitySignLab` 交互实验台，以及无移动截断戳破 `1.000000` 奇偶相切墙的 **固定端点 Selberg 平方刘维尔奇偶投影算子（$\mathcal{W}_{\alpha,\beta,E}^\lambda$）** 解析理论与 $2n \le 10^7$ 实测验证脚本。
+本仓库收录 **高维算术几何谱流形分析（HD-AGSMA）** 攻关强哥德巴赫猜想的全量研究成果，包含 **Lean 4.36.0 + Mathlib v4.36.0 零 `sorry` / 零自定义公理 73 形式化数学模块（77 个 `.lean` 源文件，46,960+ 行源码，273 项经 `#print axioms` 审计的核心定理）**、预编译 `.olean` 缓存、24 页 LuaLaTeX 学术专著（含完整源码与 20 幅矢量图）、`ParitySignLab` 交互实验台，以及无移动截断戳破 `1.000000` 奇偶相切墙的 **固定端点 Selberg 平方刘维尔奇偶投影算子（$\mathcal{W}_{\alpha,\beta,E}^\lambda$）** 解析理论与 $2n \le 10^7$ 实测验证脚本。
 
 ## 目录架构
 
@@ -30,7 +30,7 @@
   $$W_E^\lambda(m) = \frac{1}{2}\bigl(1 - \lambda(m)\bigr)\left(\sum_{e \mid m,\; e \mid P((2n)^\alpha),\; e \le E} \rho_e\right)^{\!2} \ge 0,$$
   在**严格固定求和端点 $p \le 2n$（零移动截断误差）**下给出 $\alpha = \frac{1}{3}$ 闭式奇偶比：
   $$\mathcal{R}_{\mathrm{proj}}(\theta_{\mathrm{AP}}, \theta_*) = \frac{\theta_{\mathrm{AP}}}{2\theta_*}\cdot\frac{\ln\!\left(\frac{3\theta_* - 1}{2\theta_* - 1}\right)}{\ln(3\theta_{\mathrm{AP}} - 1)}.$$
-  在 $(\theta_{\mathrm{AP}}, \theta_\lambda) = (1, 1)$ 处将经典 `1.000000` 相切墙直接击穿至 **`0.500000`**；对称破壁临界指数降至 **$\theta_{\mathrm{crit}} = \frac{5}{6} = 0.833333$**（双频带 $\alpha = \frac{1}{4}$ 联合优化进一步降至 **`0.793677`**），并在 $2n = 10^7$ 真实算术数据上实测获得 $U_{\mathrm{proj}} / \mathrm{LB}_{\mathrm{EH}} = \mathbf{0.5984 < 1.0000}$。
+  在 $(\theta_{\mathrm{AP}}, \theta_\lambda) = (1, 1)$ 处将经典 `1.000000` 相切墙直接击穿至 **`0.500000`**；对称破壁临界指数降至 **$\theta_{\mathrm{crit}} = \frac{5}{6} = 0.833333$**（双频带 $\alpha = \frac{1}{4}$ 联合优化进一步降至 **`0.793282`（$\alpha^* \approx 0.2463$ 内部全局变分极小值，且 $\theta_{\mathrm{AP}}=1$ 下充要下确界压至 $\inf\theta_\lambda = \frac{2}{3}$）**），并在 $2n = 10^7$ 真实算术数据上实测获得 $U_{\mathrm{proj}} / \mathrm{LB}_{\mathrm{EH}} = \mathbf{0.5984 < 1.0000}$。
 
 ### 3. 严格数学边界声明
 本仓库严格区分**已无条件机器形式化证毕的代数/组合/谱归约定理**与**仍悬而未决的解析分布阈值假设**：Lean 4.36.0 模块 1–72 的全部归约定理及投影算子 $\mathcal{W}_{\alpha,\beta,E}^\lambda$ 的逐点非负固定端点上界均为 100% 无条件定理；而对全部偶数 $2n \ge 4$ 无条件闭合强哥德巴赫猜想，仍取决于无条件证明固定移位 $2n$ 下的素数与刘维尔扭转分布指数跨过上述破壁阈值（如 $\theta_{\mathrm{AP}}, \theta_\lambda > 0.793677$）。

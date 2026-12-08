@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-proj_dir = "./umou_64_work/lean_project"
+proj_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "01_Lean436_72Modules_Source_Suite")
 lean_files = sorted(
     glob.glob(os.path.join(proj_dir, "*.lean")) +
     glob.glob(os.path.join(proj_dir, "Umou", "*.lean")),
@@ -12,10 +12,10 @@ lean_files = sorted(
 )
 
 print(f"Found {len(lean_files)} .lean files in {proj_dir}")
-assert len(lean_files) == 76, f"Expected 76 .lean files, got {len(lean_files)}"
+assert len(lean_files) == 77, f"Expected 77 .lean files, got {len(lean_files)}"
 
 umou_modules = [f for f in lean_files if os.path.basename(f).startswith("Umou_")]
-assert len(umou_modules) == 72, f"Expected 72 Umou_*.lean modules, got {len(umou_modules)}"
+assert len(umou_modules) == 73, f"Expected 73 Umou_*.lean modules, got {len(umou_modules)}"
 assert os.path.exists(os.path.join(proj_dir, "Umou.lean")), "Missing Umou.lean!"
 assert os.path.exists(os.path.join(proj_dir, "Umou", "Umou_BilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.lean")), "Missing Module 72!"
 
@@ -83,9 +83,10 @@ modules_56_72 = [
     "Umou/Umou_LocalSiegelZeroLocusDichotomyAndCubicHalfSpacePurityInversion.lean",
     "Umou/Umou_QuarterCircleHardAnnihilationAndHyperbolicRankOneOrthogonalSpectrum.lean",
     "Umou/Umou_BilateralConservationClosedFormInversionAndDoubleBezoutFourCycleFolding.lean",
+    "Umou/Umou_FixedEndpointSelbergLiouvilleParityProjectorAndHybridFiberSwitching.lean",
 ]
 
-modules_65_72 = modules_56_72[-8:]
+modules_65_72 = modules_56_72[-9:]
 
 total_loc = 0
 math_loc = 0
@@ -124,4 +125,4 @@ if violations:
     print("STATIC AUDIT VIOLATIONS:", violations)
     sys.exit(1)
 else:
-    print("[STATIC AUDIT PASS] 76 .lean files (72 formal math modules + Umou.lean + AxiomAudit.lean + Main.lean + lakefile.lean): global autoImplicit=false, 0 sorry, 0 admit, 0 custom axiom/constant/opaque, 0 native_decide, 0 Lean.ofReduceBool, 0 maxRecDepth, 0 Type* / True -> in Modules 56-72!")
+    print("[STATIC AUDIT PASS] 77 .lean files (73 formal math modules + Umou.lean + AxiomAudit.lean + Main.lean + lakefile.lean): global autoImplicit=false, 0 sorry, 0 admit, 0 custom axiom/constant/opaque, 0 native_decide, 0 Lean.ofReduceBool, 0 maxRecDepth, 0 Type* / True -> in Modules 56-72!")
